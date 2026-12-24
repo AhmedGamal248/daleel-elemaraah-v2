@@ -2,11 +2,12 @@ import { useState } from "react";
 import SectionTitle from "../components/ui/SectionTitle";
 import ProjectCard from "../components/ui/ProjectCard";
 import FadeIn from "../components/animations/FadeIn";
-import { projects, projectCategories } from "../data/projects";
-import { projectsPage, ui } from "../data/labels";
+import { useLanguage } from "../context/useLanguage";
 
 export default function Projects() {
   const [activeCategory, setActiveCategory] = useState("all");
+  const { translations } = useLanguage();
+  const { projects, projectCategories, projectsPage, ui } = translations;
 
   const filteredProjects =
     activeCategory === "all"

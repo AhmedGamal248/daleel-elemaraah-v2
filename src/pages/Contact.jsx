@@ -3,10 +3,11 @@ import { Mail, Phone, MapPin, Clock, Send } from "lucide-react";
 import SectionTitle from "../components/ui/SectionTitle";
 import Button from "../components/ui/Button";
 import FadeIn from "../components/animations/FadeIn";
-import { companyInfo } from "../data/company";
-import { contactPage, ui } from "../data/labels";
+import { useLanguage } from "../context/useLanguage";
 
 export default function Contact() {
+  const { translations } = useLanguage();
+  const { companyInfo, contactPage, ui } = translations;
   const [formData, setFormData] = useState({
     name: "",
     email: "",

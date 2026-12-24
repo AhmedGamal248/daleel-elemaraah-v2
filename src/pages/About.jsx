@@ -1,12 +1,14 @@
 import { Target, Eye, Award, Shield, Leaf } from "lucide-react";
 import SectionTitle from "../components/ui/SectionTitle";
 import FadeIn from "../components/animations/FadeIn";
-import { aboutContent } from "../data/company";
-import { aboutPage } from "../data/labels";
+import { useLanguage } from "../context/useLanguage";
 
 const valueIcons = [Award, Eye, Shield, Target, Leaf];
 
 export default function About() {
+  const { translations } = useLanguage();
+  const { aboutContent, aboutPage, imageAlt } = translations;
+
   return (
     <>
       <section className="bg-primary py-20 md:py-28">
@@ -42,7 +44,7 @@ export default function About() {
               <div className="rounded-2xl overflow-hidden shadow-xl aspect-[4/3]">
                 <img
                   src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=900&q=80"
-                  alt="مكتب هندسي"
+                  alt={imageAlt.engineeringOffice}
                   className="w-full h-full object-cover"
                 />
               </div>

@@ -1,12 +1,18 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { Menu, X, HardHat } from "lucide-react";
-import { companyInfo } from "../../data/company";
-import { navLinks, ui } from "../../data/labels";
-import logo from '../../assets/logo.png';
+import { Menu, X } from "lucide-react";
+import { useLanguage } from "../../context/useLanguage";
+import logo from "../../assets/logo.png";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const { language, setLanguage, translations } = useLanguage();
+  const { companyInfo, navLinks, ui } = translations;
+  const languageButtonLabel =
+    language === "ar"
+      ? "Switch language to English"
+      : "تغيير اللغة إلى العربية";
+  const toggleLanguage = () => setLanguage(language === "ar" ? "en" : "ar");
 
   const linkClass = ({ isActive }) =>
     `text-sm font-medium transition-colors hover:text-secondary ${
@@ -19,10 +25,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16 md:h-20">
           <Link to="/" className="flex items-center gap-2 group">
             <div className="w-60 h-10 rounded-lg  flex items-center justify-center">
-              <img
-                src={logo}
-                alt={`${companyInfo.name} logo`}
-              />
+              <img src={logo} alt={`${companyInfo.name} logo`} />
             </div>
             <div>
               {/* <span className="block text-lg font-bold text-primary leading-tight">
@@ -44,7 +47,14 @@ export default function Navbar() {
             ))}
           </ul>
 
-          
+          <button
+            type="button"
+            onClick={toggleLanguage}
+            className="hidden lg:inline-flex items-center gap-2 rounded-lg border border-primary/15 px-3 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary/5"
+            aria-label={languageButtonLabel}
+          >
+            {language === "ar" ? "En" : "Ar"}
+          </button>
 
           <button
             type="button"
@@ -76,6 +86,16 @@ export default function Navbar() {
                   </NavLink>
                 </li>
               ))}
+              <li className="px-4">
+                <button
+                  type="button"
+                  onClick={toggleLanguage}
+                  className="block w-full rounded-lg px-4 py-3 text-start text-sm font-medium text-text/80 transition-colors hover:bg-gray-50"
+                  aria-label={languageButtonLabel}
+                >
+                  {language === "ar" ? "English" : "العربية"}
+                </button>
+              </li>
               <li className="px-4 pt-2">
                 <Link
                   to="/contact"

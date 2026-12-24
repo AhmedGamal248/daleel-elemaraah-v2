@@ -6,13 +6,12 @@ import ServiceCard from "../components/ui/ServiceCard";
 import ProjectCard from "../components/ui/ProjectCard";
 import StatsSection from "../components/ui/StatsSection";
 import FadeIn from "../components/animations/FadeIn";
-import { companyInfo, stats } from "../data/company";
-import { services } from "../data/services";
-import { getFeaturedProjects } from "../data/projects";
-import { homeContent, ui } from "../data/labels";
+import { useLanguage } from "../context/useLanguage";
 
 export default function Home() {
-  const featuredProjects = getFeaturedProjects(6);
+  const { translations, language } = useLanguage();
+  const { companyInfo, stats, services, homeContent, ui, imageAlt } = translations;
+  const featuredProjects = translations.projects.filter((project) => project.featured).slice(0, 6);
 
   return (
     <>
@@ -47,7 +46,7 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row gap-4">
               <Button to="/projects" variant="accent" size="lg">
                 {ui.viewProjects}
-                <ArrowLeft className="w-5 h-5" />
+                <ArrowLeft className={`w-5 h-5 ${language === "en" ? "rotate-180" : ""}`} />
               </Button>
               <Button
                 to="/contact"
@@ -71,7 +70,7 @@ export default function Home() {
               <div className="relative rounded-2xl overflow-hidden aspect-[4/3] shadow-xl">
                 <img
                   src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=900&q=80"
-                  alt="فريق هندسي يعمل على مشروع"
+                  alt={imageAlt.engineeringTeam}
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-primary/80 to-transparent p-6">
@@ -92,7 +91,7 @@ export default function Home() {
                 </p>
                 <Button to="/about" variant="primary">
                   {homeContent.aboutCta}
-                  <ArrowLeft className="w-4 h-4" />
+                  <ArrowLeft className={`w-4 h-4 ${language === "en" ? "rotate-180" : ""}`} />
                 </Button>
               </FadeIn>
             </div>
@@ -115,7 +114,7 @@ export default function Home() {
           <FadeIn className="text-center mt-12">
             <Button to="/services" variant="secondary">
               {ui.viewAllServices}
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft className={`w-4 h-4 ${language === "en" ? "rotate-180" : ""}`} />
             </Button>
           </FadeIn>
         </div>
@@ -136,7 +135,7 @@ export default function Home() {
           <FadeIn className="text-center mt-12">
             <Button to="/projects" variant="primary">
               {ui.viewAllProjects}
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft className={`w-4 h-4 ${language === "en" ? "rotate-180" : ""}`} />
             </Button>
           </FadeIn>
         </div>

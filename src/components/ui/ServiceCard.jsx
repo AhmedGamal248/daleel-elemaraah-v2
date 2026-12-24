@@ -9,7 +9,7 @@ import {
   Wrench,
 } from "lucide-react";
 import FadeIn from "../animations/FadeIn";
-import { ui } from "../../data/labels";
+import { useLanguage } from "../../context/useLanguage";
 
 const iconMap = {
   Building2,
@@ -21,6 +21,8 @@ const iconMap = {
 
 export default function ServiceCard({ service, index = 0, detailed = false }) {
   const Icon = iconMap[service.icon] || Wrench;
+  const { translations, language } = useLanguage();
+  const { ui } = translations;
 
   return (
     <FadeIn delay={index * 0.1}>
@@ -71,7 +73,7 @@ export default function ServiceCard({ service, index = 0, detailed = false }) {
               className="inline-flex items-center gap-1 mt-4 text-sm font-semibold text-secondary hover:text-primary transition-colors"
             >
               {ui.learnMore}
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft className={`w-4 h-4 ${language === "en" ? "rotate-180" : ""}`} />
             </Link>
           )}
         </div>

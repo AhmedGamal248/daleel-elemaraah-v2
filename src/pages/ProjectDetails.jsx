@@ -2,18 +2,19 @@ import { useParams, Link, Navigate } from "react-router-dom";
 import { ArrowRight, MapPin, Calendar, Tag } from "lucide-react";
 import FadeIn from "../components/animations/FadeIn";
 import Button from "../components/ui/Button";
-import { getProjectById, getCategoryLabel } from "../data/projects";
-import { projectDetailsPage, ui } from "../data/labels";
+import { useLanguage } from "../context/useLanguage";
 
 export default function ProjectDetails() {
   const { id } = useParams();
-  const project = getProjectById(id);
+  const { translations, language } = useLanguage();
+  const { projects, categoryLabels, projectDetailsPage, ui, imageAlt } = translations;
+  const project = projects.find((item) => item.id === id);
 
   if (!project) {
     return <Navigate to="/projects" replace />;
   }
 
-  const categoryLabel = getCategoryLabel(project.category);
+  const categoryLabel = categoryLabels[project.category] || project.category;
 
   return (
     <>
@@ -30,7 +31,7 @@ export default function ProjectDetails() {
               to="/projects"
               className="inline-flex items-center gap-2 text-white/80 hover:text-white text-sm font-medium mb-4 transition-colors"
             >
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className={`w-4 h-4 ${language === "en" ? "rotate-180" : ""}`} />
               {ui.backToProjects}
             </Link>
             <span className="inline-block px-3 py-1 text-xs font-semibold bg-accent text-text rounded-full mb-3">
@@ -96,7 +97,7 @@ export default function ProjectDetails() {
                     >
                       <img
                         src={image}
-                        alt={`${project.title} - صورة ${index + 1}`}
+                        alt={imageAlt.projectImage(project.title, index)}
                         className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                       />
                     </div>

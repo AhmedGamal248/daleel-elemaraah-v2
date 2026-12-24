@@ -1,8 +1,7 @@
 import { Link } from "react-router-dom";
-import { HardHat, Mail, Phone, MapPin } from "lucide-react";
-import { companyInfo } from "../../data/company";
-import { footerLinks, ui } from "../../data/labels";
-import logo from '../../assets/logo.png';
+import { Mail, Phone, MapPin } from "lucide-react";
+import { companyInfo as socialLinks } from "../../data/company";
+import { useLanguage } from "../../context/useLanguage";
 
 
 function LinkedInIcon({ className }) {
@@ -38,14 +37,16 @@ function InstagramIcon({ className }) {
 }
 
 const socialIcons = [
-  { href: companyInfo.social.linkedin, icon: LinkedInIcon, label: "LinkedIn" },
-  { href: companyInfo.social.twitter, icon: XIcon, label: "X" },
-  { href: companyInfo.social.facebook, icon: FacebookIcon, label: "Facebook" },
-  { href: companyInfo.social.instagram, icon: InstagramIcon, label: "Instagram" },
+  { href: socialLinks.social.linkedin, icon: LinkedInIcon, label: "LinkedIn" },
+  { href: socialLinks.social.twitter, icon: XIcon, label: "X" },
+  { href: socialLinks.social.facebook, icon: FacebookIcon, label: "Facebook" },
+  { href: socialLinks.social.instagram, icon: InstagramIcon, label: "Instagram" },
 ];
 
 export default function Footer() {
   const year = new Date().getFullYear();
+  const { translations } = useLanguage();
+  const { companyInfo, footerLinks, ui } = translations;
 
   return (
     <footer className="bg-primary text-white">

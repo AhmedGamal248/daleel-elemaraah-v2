@@ -1,10 +1,12 @@
 import SectionTitle from "../components/ui/SectionTitle";
 import TeamCard from "../components/ui/TeamCard";
 import FadeIn from "../components/animations/FadeIn";
-import { teamMembers } from "../data/team";
-import { teamPage } from "../data/labels";
+import { useLanguage } from "../context/useLanguage";
 
 export default function Team() {
+  const { translations } = useLanguage();
+  const { teamMembers, teamPage } = translations;
+
   return (
     <>
       <section className="bg-primary py-20 md:py-28">

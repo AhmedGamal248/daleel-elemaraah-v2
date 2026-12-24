@@ -1,9 +1,13 @@
 import { Link } from "react-router-dom";
 import { MapPin, Calendar } from "lucide-react";
 import FadeIn from "../animations/FadeIn";
-import { getCategoryLabel } from "../../data/projects";
+import { useLanguage } from "../../context/useLanguage";
 
 export default function ProjectCard({ project, index = 0 }) {
+  const { translations } = useLanguage();
+  const { categoryLabels } = translations;
+  const categoryLabel = categoryLabels[project.category] || project.category;
+
   return (
     <FadeIn delay={index * 0.1}>
       <Link
@@ -17,7 +21,7 @@ export default function ProjectCard({ project, index = 0 }) {
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
           <span className="absolute top-4 start-4 px-3 py-1 text-xs font-semibold bg-accent text-text rounded-full">
-            {getCategoryLabel(project.category)}
+            {categoryLabel}
           </span>
         </div>
 

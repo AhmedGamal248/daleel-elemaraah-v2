@@ -1,10 +1,12 @@
 import SectionTitle from "../components/ui/SectionTitle";
 import ServiceCard from "../components/ui/ServiceCard";
 import FadeIn from "../components/animations/FadeIn";
-import { services } from "../data/services";
-import { servicesPage } from "../data/labels";
+import { useLanguage } from "../context/useLanguage";
 
 export default function Services() {
+  const { translations } = useLanguage();
+  const { services, servicesPage } = translations;
+
   return (
     <>
       <section className="bg-primary py-20 md:py-28">
