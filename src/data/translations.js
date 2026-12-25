@@ -1,5 +1,16 @@
 import { companyInfo, stats, aboutContent } from "./company";
-import { navLinks, footerLinks, ui, homeContent, aboutPage, servicesPage, projectsPage, projectDetailsPage, teamPage, contactPage } from "./labels";
+import {
+  navLinks,
+  footerLinks,
+  ui,
+  homeContent,
+  aboutPage,
+  servicesPage,
+  projectsPage,
+  projectDetailsPage,
+  teamPage,
+  contactPage,
+} from "./labels";
 import { services } from "./services";
 import { projects, projectCategories, categoryLabels } from "./projects";
 import { teamMembers } from "./team";
@@ -44,7 +55,8 @@ const english = {
     subtitle: "Engineering Consultancy",
     description:
       "We provide engineering consultancy, design, supervision, and construction services to the highest standards of quality and efficiency.",
-    address: "Al Qurtubi Al Maliki, Riyadh–Qassim Road, Madinah 42364, Saudi Arabia",
+    address:
+      "Al Qurtubi Al Maliki, Riyadh–Qassim Road, Madinah 42364, Saudi Arabia",
   },
   stats: [
     { value: "+15", label: "Years of experience" },
@@ -87,11 +99,28 @@ const english = {
       },
     ],
     timeline: [
-      { year: "2009", event: "Company founded in Riyadh with a team of five engineers." },
-      { year: "2013", event: "Expanded services to include electrical engineering and project management." },
-      { year: "2017", event: "Opened a second branch and completed our 100th major project." },
-      { year: "2021", event: "Achieved ISO 9001 certification for quality management systems." },
-      { year: "2024", event: "Completed more than 250 projects across the Kingdom." },
+      {
+        year: "2009",
+        event: "Company founded in Riyadh with a team of five engineers.",
+      },
+      {
+        year: "2013",
+        event:
+          "Expanded services to include electrical engineering and project management.",
+      },
+      {
+        year: "2017",
+        event: "Opened a second branch and completed our 100th major project.",
+      },
+      {
+        year: "2021",
+        event:
+          "Achieved ISO 9001 certification for quality management systems.",
+      },
+      {
+        year: "2024",
+        event: "Completed more than 250 projects across the Kingdom.",
+      },
     ],
   },
   navLinks: [
@@ -160,7 +189,8 @@ const english = {
   aboutPage: {
     badge: "About Us",
     title: "Our Story & Values",
-    subtitle: "Meet the team and principles that guide our work at Dalel Al Emarah.",
+    subtitle:
+      "Meet the team and principles that guide our work at Dalel Al Emarah.",
     storySubtitle: "Company Overview",
     storyTitle: "Over 15 Years of Engineering Excellence",
     visionTitle: "Our Vision",
@@ -177,7 +207,8 @@ const english = {
   servicesPage: {
     badge: "What We Do",
     title: "Our Services",
-    subtitle: "Integrated engineering consultancy services tailored to every project.",
+    subtitle:
+      "Integrated engineering consultancy services tailored to every project.",
     sectionSubtitle: "Our Expertise",
     sectionTitle: "End-to-End Engineering Services",
     sectionDescription:
@@ -186,10 +217,12 @@ const english = {
   projectsPage: {
     badge: "Our Portfolio",
     title: "Our Projects",
-    subtitle: "A showcase of our engineering excellence across architectural, civil, and electrical projects.",
+    subtitle:
+      "A showcase of our engineering excellence across architectural, civil, and electrical projects.",
     sectionSubtitle: "Portfolio",
     sectionTitle: "Project Portfolio",
-    sectionDescription: "Filter projects by discipline to explore our work in each field.",
+    sectionDescription:
+      "Filter projects by discipline to explore our work in each field.",
   },
   projectDetailsPage: {
     overview: "Project Overview",
@@ -203,7 +236,8 @@ const english = {
   teamPage: {
     badge: "Our Team",
     title: "Meet the Team",
-    subtitle: "A multidisciplinary team of licensed engineers and project managers committed to exceptional results.",
+    subtitle:
+      "A multidisciplinary team of licensed engineers and project managers committed to exceptional results.",
     sectionSubtitle: "Leadership & Expertise",
     sectionTitle: "The Engineers Behind Our Success",
     sectionDescription:
@@ -212,7 +246,8 @@ const english = {
   contactPage: {
     badge: "Get in Touch",
     title: "Contact Us",
-    subtitle: "Have a project in mind? We'd love to hear from you. Get in touch and we'll respond within one business day.",
+    subtitle:
+      "Have a project in mind? We'd love to hear from you. Get in touch and we'll respond within one business day.",
     infoSubtitle: "Contact Information",
     infoTitle: "Let's Build Together",
     address: "Address",
@@ -457,17 +492,17 @@ const english = {
   },
   teamMembers: [
     {
-      id: "ahmed-al-rashid",
-      name: "Eng. Ahmed Al-Rashid",
+      id: "abdulrahman-al-alfaqiri",
+      name: "Eng. Abdulrahman Al-Alfaqiri",
       position: "General Manager & Principal Engineer",
-      bio: "More than 25 years leading major infrastructure and commercial projects in the Kingdom. Licensed specialist in structural engineering and project management.",
+      bio: "More than 15 years leading major infrastructure and commercial projects in the Kingdom. Licensed specialist in structural engineering and project management.",
       photo: teamMembers[0].photo,
     },
     {
-      id: "sara-hassan",
-      name: "Eng. Sara Hassan",
-      position: "Head of Architectural Design",
-      bio: "Award-winning architect specializing in sustainable commercial and mixed-use projects. LEED AP certified.",
+      id: "abdullah-al-zahri",
+      name: "Eng. Abdullah Al-Zahri",
+      position: "Head of Electrical Engineering",
+      bio: "Award-winning electrical engineer specializing in sustainable commercial and mixed-use projects. LEED AP certified.",
       photo: teamMembers[1].photo,
     },
     {

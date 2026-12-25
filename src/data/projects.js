@@ -13,15 +13,15 @@ export const categoryLabels = {
 
 export const projects = [
   {
-    id: "riyadh-tower-complex",
-    title: "مجمع برج الرياض",
+    id: "toyota-tower",
+    title: "شركة تويوتا (عبداللطيف جميل)",
     category: "architecture",
     location: "الرياض، المملكة العربية السعودية",
     year: 2023,
     coverImage:
       "https://images.unsplash.com/photo-1486325212027-8081e485255e?w=900&q=80",
     shortDescription:
-      "برج متعدد الاستخدامات من 42 طابقاً بتصميم مستدام وحاصل على شهادة LEED Gold.",
+      "إعادة تطوير المبني الرئيسي ( فرع طريق المطار)إستشاري - أعمال الرفع المساحي ",
     description:
       "يُعد مجمع برج الرياض علامة بارزة في قلب العاصمة. قاد فريقنا أعمال الهندسة المعمارية من مرحلة الفكرة وحتى مستندات التنفيذ، مع دمج أنظمة واجهات متطورة وتحسين المساحات الطابقية وتنسيق أنظمة MEP بكفاءة عالية.",
     scopeOfWork: [
@@ -150,8 +150,7 @@ export const projects = [
     year: 2019,
     coverImage:
       "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=900&q=80",
-    shortDescription:
-      "ترقية بنية تحتية كهربائية حيوية لمستشفى بسعة 300 سرير.",
+    shortDescription: "ترقية بنية تحتية كهربائية حيوية لمستشفى بسعة 300 سرير.",
     description:
       "ترقية كهربائية حيوية تشمل لوحات رئيسية جديدة وأنظمة UPS احتياطية ومزامنة مولدات ودوائر طاقة معزولة طبية بما يتوافق مع معايير المنشآت الصحية.",
     scopeOfWork: [
