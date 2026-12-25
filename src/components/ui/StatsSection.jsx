@@ -1,28 +1,17 @@
 import FadeIn from "../animations/FadeIn";
+import styles from "./StatsSection.module.css";
 
 export default function StatsSection({ stats, light = false }) {
   return (
-    <section
-      className={`py-16 md:py-20 ${
-        light ? "bg-primary text-white" : "bg-white border-y border-gray-100"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
+    <section className={`${styles.stats} ${light ? styles.light : styles.regular}`}>
+      <div className={styles.container}>
+        <div className={styles.grid}>
           {stats.map((stat, index) => (
-            <FadeIn key={stat.label} delay={index * 0.1} className="text-center">
-              <div
-                className={`text-4xl md:text-5xl font-bold mb-2 ${
-                  light ? "text-accent" : "text-primary"
-                }`}
-              >
+            <FadeIn key={stat.label} delay={index * 0.1} className={styles.item}>
+              <div className={`${styles.value} ${light ? styles.accentValue : styles.primaryValue}`}>
                 {stat.value}
               </div>
-              <div
-                className={`text-sm md:text-base font-medium ${
-                  light ? "text-white/80" : "text-text/70"
-                }`}
-              >
+              <div className={`${styles.label} ${light ? styles.lightLabel : styles.regularLabel}`}>
                 {stat.label}
               </div>
             </FadeIn>

@@ -1,12 +1,13 @@
 import { Outlet } from "react-router-dom";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
+import styles from "./Layout.module.css";
 
 export default function Layout() {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className={styles.layout}>
       <Navbar />
-      <main className="flex-1">
+      <main className={styles.main}>
         <Outlet />
       </main>
       <Footer />

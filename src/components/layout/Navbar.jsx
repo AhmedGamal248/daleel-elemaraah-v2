@@ -3,6 +3,7 @@ import { Link, NavLink } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { useLanguage } from "../../context/useLanguage";
 import logo from "../../assets/logo.png";
+import styles from "./Navbar.module.css";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -15,29 +16,19 @@ export default function Navbar() {
   const toggleLanguage = () => setLanguage(language === "ar" ? "en" : "ar");
 
   const linkClass = ({ isActive }) =>
-    `text-sm font-medium transition-colors hover:text-secondary ${
-      isActive ? "text-primary" : "text-text/80"
-    }`;
+    `${styles.navLink} ${isActive ? styles.activeLink : ""}`;
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 md:h-20">
-          <Link to="/" className="flex items-center gap-2 group">
-            <div className="w-60 h-10 rounded-lg  flex items-center justify-center">
+    <header className={styles.header}>
+      <nav className={styles.nav}>
+        <div className={styles.navBar}>
+          <Link to="/" className={styles.brand}>
+            <div className={styles.logo}>
               <img src={logo} alt={`${companyInfo.name} logo`} />
-            </div>
-            <div>
-              {/* <span className="block text-lg font-bold text-primary leading-tight">
-                {companyInfo.name}
-              </span>
-              <span className="hidden sm:block text-xs text-text/50">
-                {companyInfo.subtitle}
-              </span> */}
             </div>
           </Link>
 
-          <ul className="hidden lg:flex items-center gap-8">
+          <ul className={styles.desktopLinks}>
             {navLinks.map((link) => (
               <li key={link.to}>
                 <NavLink to={link.to} className={linkClass}>
@@ -50,7 +41,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={toggleLanguage}
-            className="hidden lg:inline-flex items-center gap-2 rounded-lg border border-primary/15 px-3 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary/5"
+            className={`${styles.languageButton} ${styles.desktopLanguage}`}
             aria-label={languageButtonLabel}
           >
             {language === "ar" ? "En" : "Ar"}
@@ -58,27 +49,23 @@ export default function Navbar() {
 
           <button
             type="button"
-            className="lg:hidden p-2 rounded-lg text-text hover:bg-gray-100 transition-colors"
+            className={styles.menuButton}
             onClick={() => setIsOpen(!isOpen)}
             aria-label={isOpen ? ui.closeMenu : ui.openMenu}
           >
-            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
 
         {isOpen && (
-          <div className="lg:hidden pb-4 border-t border-gray-100">
-            <ul className="flex flex-col gap-1 pt-4">
+          <div className={styles.mobileMenu}>
+            <ul className={styles.mobileLinks}>
               {navLinks.map((link) => (
                 <li key={link.to}>
                   <NavLink
                     to={link.to}
                     className={({ isActive }) =>
-                      `block px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
-                        isActive
-                          ? "bg-primary/5 text-primary"
-                          : "text-text/80 hover:bg-gray-50"
-                      }`
+                      `${styles.mobileLink} ${isActive ? styles.mobileActiveLink : ""}`
                     }
                     onClick={() => setIsOpen(false)}
                   >
@@ -86,20 +73,20 @@ export default function Navbar() {
                   </NavLink>
                 </li>
               ))}
-              <li className="px-4">
+              <li className={styles.mobileItem}>
                 <button
                   type="button"
                   onClick={toggleLanguage}
-                  className="block w-full rounded-lg px-4 py-3 text-start text-sm font-medium text-text/80 transition-colors hover:bg-gray-50"
+                  className={`${styles.mobileLink} ${styles.mobileLanguage}`}
                   aria-label={languageButtonLabel}
                 >
                   {language === "ar" ? "English" : "العربية"}
                 </button>
               </li>
-              <li className="px-4 pt-2">
+              <li className={styles.mobileItemWithSpacing}>
                 <Link
                   to="/contact"
-                  className="block text-center px-5 py-3 text-sm font-semibold text-white bg-primary rounded-lg hover:bg-primary/90 transition-colors"
+                  className={styles.quoteLink}
                   onClick={() => setIsOpen(false)}
                 >
                   {ui.getQuote}

@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { companyInfo as socialLinks } from "../../data/company";
 import { useLanguage } from "../../context/useLanguage";
+import styles from "./Footer.module.css";
 
 
 function LinkedInIcon({ className }) {
@@ -49,17 +50,11 @@ export default function Footer() {
   const { companyInfo, footerLinks, ui } = translations;
 
   return (
-    <footer className="bg-primary text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-          <div className="lg:col-span-1">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-60 h-10 rounded-lg  flex items-center justify-center">
-                            
-                          </div>
-            </div>
-            
-            <div className="flex items-center gap-3">
+    <footer className={styles.footer}>
+      <div className={styles.container}>
+        <div className={styles.grid}>
+          <div>
+            <div className={styles.socialLinks}>
               {socialIcons.map(({ href, icon: Icon, label }) => (
                 <a
                   key={label}
@@ -67,24 +62,24 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center hover:bg-accent hover:text-text transition-colors"
+                  className={styles.socialLink}
                 >
-                  <Icon className="w-4 h-4" />
+                  <Icon className={styles.socialIcon} />
                 </a>
               ))}
             </div>
           </div>
 
           <div>
-            <h3 className="text-sm font-bold tracking-wide mb-4 text-accent">
+            <h3 className={styles.heading}>
               {ui.quickLinks}
             </h3>
-            <ul className="space-y-2">
+            <ul className={styles.linkList}>
               {footerLinks.map((link) => (
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="text-sm text-white/70 hover:text-white transition-colors"
+                    className={styles.footerLink}
                   >
                     {link.label}
                   </Link>
@@ -94,23 +89,23 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-sm font-bold tracking-wide mb-4 text-accent">
+            <h3 className={styles.heading}>
               {ui.contactInfo}
             </h3>
-            <ul className="space-y-3">
-              <li className="flex items-start gap-3 text-sm text-white/70">
-                <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-accent" />
+            <ul className={styles.contactList}>
+              <li className={styles.contactItem}>
+                <MapPin className={styles.contactIcon} />
                 {companyInfo.address}
               </li>
-              <li className="flex items-center gap-3 text-sm text-white/70">
-                <Phone className="w-4 h-4 shrink-0 text-accent" />
-                <a href={`tel:${companyInfo.phone}`} className="hover:text-white transition-colors" dir="ltr">
+              <li className={styles.contactItem}>
+                <Phone className={styles.contactIcon} />
+                <a href={`tel:${companyInfo.phone}`} className={styles.footerLink} dir="ltr">
                   {companyInfo.phone}
                 </a>
               </li>
-              <li className="flex items-center gap-3 text-sm text-white/70">
-                <Mail className="w-4 h-4 shrink-0 text-accent" />
-                <a href={`mailto:${companyInfo.email}`} className="hover:text-white transition-colors" dir="ltr">
+              <li className={styles.contactItem}>
+                <Mail className={styles.contactIcon} />
+                <a href={`mailto:${companyInfo.email}`} className={styles.footerLink} dir="ltr">
                   {companyInfo.email}
                 </a>
               </li>
@@ -118,22 +113,22 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-sm font-bold tracking-wide mb-4 text-accent">
+            <h3 className={styles.heading}>
               {ui.workingHours}
             </h3>
-            <ul className="space-y-2 text-sm text-white/70">
+            <ul className={styles.hoursList}>
               <li>{ui.workingDays}</li>
               <li>{ui.workingTime}</li>
-              <li className="pt-2 text-white/50">{ui.closedWeekend}</li>
+              <li className={styles.closedDay}>{ui.closedWeekend}</li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-white/50">
+        <div className={styles.bottom}>
+          <p className={styles.copyright}>
             &copy; {year} {companyInfo.name}. {ui.allRightsReserved}
           </p>
-          <p className="text-sm text-white/50">{companyInfo.tagline}</p>
+          <p className={styles.tagline}>{companyInfo.tagline}</p>
         </div>
       </div>
     </footer>

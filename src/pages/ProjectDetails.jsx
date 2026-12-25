@@ -3,6 +3,7 @@ import { ArrowRight, MapPin, Calendar, Tag } from "lucide-react";
 import FadeIn from "../components/animations/FadeIn";
 import Button from "../components/ui/Button";
 import { useLanguage } from "../context/useLanguage";
+import styles from "./ProjectDetails.module.css";
 
 export default function ProjectDetails() {
   const { id } = useParams();
@@ -18,39 +19,39 @@ export default function ProjectDetails() {
 
   return (
     <>
-      <section className="relative h-[50vh] min-h-[400px] overflow-hidden">
+      <section className={styles.hero}>
         <img
           src={project.coverImage}
           alt={project.title}
-          className="w-full h-full object-cover"
+          className={styles.coverImage}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/40 to-transparent" />
-        <div className="absolute bottom-0 inset-x-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+        <div className={styles.heroOverlay} />
+        <div className={styles.heroContent}>
           <FadeIn>
             <Link
               to="/projects"
-              className="inline-flex items-center gap-2 text-white/80 hover:text-white text-sm font-medium mb-4 transition-colors"
+              className={styles.backLink}
             >
-              <ArrowRight className={`w-4 h-4 ${language === "en" ? "rotate-180" : ""}`} />
+              <ArrowRight className={`${styles.backIcon} ${language === "en" ? styles.reverseIcon : ""}`} />
               {ui.backToProjects}
             </Link>
-            <span className="inline-block px-3 py-1 text-xs font-semibold bg-accent text-text rounded-full mb-3">
+            <span className={styles.category}>
               {categoryLabel}
             </span>
-            <h1 className="text-3xl md:text-5xl font-bold text-white mb-4">
+            <h1 className={styles.title}>
               {project.title}
             </h1>
-            <div className="flex flex-wrap items-center gap-4 text-white/80 text-sm">
-              <span className="flex items-center gap-1">
-                <MapPin className="w-4 h-4" />
+            <div className={styles.metadata}>
+              <span className={styles.metadataItem}>
+                <MapPin className={styles.metadataIcon} />
                 {project.location}
               </span>
-              <span className="flex items-center gap-1" dir="ltr">
-                <Calendar className="w-4 h-4" />
+              <span className={styles.metadataItem} dir="ltr">
+                <Calendar className={styles.metadataIcon} />
                 {project.year}
               </span>
-              <span className="flex items-center gap-1">
-                <Tag className="w-4 h-4" />
+              <span className={styles.metadataItem}>
+                <Tag className={styles.metadataIcon} />
                 {categoryLabel}
               </span>
             </div>
@@ -58,27 +59,27 @@ export default function ProjectDetails() {
         </div>
       </section>
 
-      <section className="py-16 md:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-3 gap-12">
-            <div className="lg:col-span-2">
+      <section className={styles.section}>
+        <div className={styles.container}>
+          <div className={styles.detailsGrid}>
+            <div className={styles.mainColumn}>
               <FadeIn>
-                <h2 className="text-2xl font-bold text-text mb-4">
+                <h2 className={styles.sectionTitle}>
                   {projectDetailsPage.overview}
                 </h2>
-                <p className="text-text/70 text-lg leading-relaxed mb-10">
+                <p className={styles.overview}>
                   {project.description}
                 </p>
               </FadeIn>
 
               <FadeIn delay={0.1}>
-                <h2 className="text-2xl font-bold text-text mb-4">
+                <h2 className={styles.sectionTitle}>
                   {projectDetailsPage.scope}
                 </h2>
-                <ul className="space-y-3 mb-10">
+                <ul className={styles.scopeList}>
                   {project.scopeOfWork.map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-text/70">
-                      <span className="w-2 h-2 rounded-full bg-accent mt-2 shrink-0" />
+                    <li key={item} className={styles.scopeItem}>
+                      <span className={styles.scopeDot} />
                       {item}
                     </li>
                   ))}
@@ -86,19 +87,19 @@ export default function ProjectDetails() {
               </FadeIn>
 
               <FadeIn delay={0.2}>
-                <h2 className="text-2xl font-bold text-text mb-6">
+                <h2 className={styles.galleryTitle}>
                   {projectDetailsPage.gallery}
                 </h2>
-                <div className="grid sm:grid-cols-2 gap-4">
+                <div className={styles.gallery}>
                   {project.gallery.map((image, index) => (
                     <div
                       key={image}
-                      className="rounded-xl overflow-hidden aspect-[4/3] shadow-sm"
+                      className={styles.galleryItem}
                     >
                       <img
                         src={image}
                         alt={imageAlt.projectImage(project.title, index)}
-                        className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                        className={styles.galleryImage}
                       />
                     </div>
                   ))}
@@ -107,16 +108,16 @@ export default function ProjectDetails() {
             </div>
 
             <div>
-              <FadeIn delay={0.15}>
-                <div className="sticky top-24 bg-white rounded-2xl border border-gray-100 shadow-sm p-6 md:p-8">
-                  <h3 className="text-lg font-bold text-text mb-4">
+              <FadeIn delay={0.15} className={styles.sidebar}>
+                <div className={styles.infoCard}>
+                  <h3 className={styles.infoTitle}>
                     {projectDetailsPage.technologies}
                   </h3>
-                  <div className="flex flex-wrap gap-2 mb-8">
+                  <div className={styles.technologies}>
                     {project.technologies.map((tech) => (
                       <span
                         key={tech}
-                        className="px-3 py-1.5 text-sm font-medium bg-primary/5 text-primary rounded-lg"
+                        className={styles.technology}
                         dir="ltr"
                       >
                         {tech}
@@ -124,31 +125,31 @@ export default function ProjectDetails() {
                     ))}
                   </div>
 
-                  <div className="space-y-4 pt-6 border-t border-gray-100">
+                  <div className={styles.projectFacts}>
                     <div>
-                      <span className="text-xs font-semibold tracking-wide text-text/50">
+                      <span className={styles.factLabel}>
                         {projectDetailsPage.location}
                       </span>
-                      <p className="text-text font-medium">{project.location}</p>
+                      <p className={styles.factValue}>{project.location}</p>
                     </div>
                     <div>
-                      <span className="text-xs font-semibold tracking-wide text-text/50">
+                      <span className={styles.factLabel}>
                         {projectDetailsPage.year}
                       </span>
-                      <p className="text-text font-medium" dir="ltr">
+                      <p className={styles.factValue} dir="ltr">
                         {project.year}
                       </p>
                     </div>
                     <div>
-                      <span className="text-xs font-semibold tracking-wide text-text/50">
+                      <span className={styles.factLabel}>
                         {projectDetailsPage.category}
                       </span>
-                      <p className="text-text font-medium">{categoryLabel}</p>
+                      <p className={styles.factValue}>{categoryLabel}</p>
                     </div>
                   </div>
 
-                  <div className="mt-8">
-                    <Button to="/contact" variant="primary" className="w-full">
+                  <div className={styles.contactButton}>
+                    <Button to="/contact" variant="primary" className={styles.fullWidth}>
                       {ui.startSimilarProject}
                     </Button>
                   </div>

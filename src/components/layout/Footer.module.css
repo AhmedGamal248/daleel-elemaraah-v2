@@ -1,0 +1,139 @@
+.footer {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.container {
+  width: min(100% - 2rem, 80rem);
+  margin-inline: auto;
+  padding-block: 4rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+}
+
+.socialLinks {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.socialLink {
+  display: flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  background: rgb(255 255 255 / 10%);
+  color: var(--color-white);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.socialLink:hover {
+  background: var(--color-accent);
+  color: var(--color-text);
+}
+
+.socialIcon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.heading {
+  margin-bottom: 1rem;
+  color: var(--color-accent);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+}
+
+.linkList,
+.contactList,
+.hoursList {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  color: rgb(255 255 255 / 70%);
+  font-size: 0.875rem;
+  list-style: none;
+}
+
+.linkList,
+.hoursList {
+  gap: 0.5rem;
+}
+
+.contactList {
+  gap: 0.75rem;
+}
+
+.contactItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.contactIcon {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+  margin-top: 0.125rem;
+  color: var(--color-accent);
+}
+
+.footerLink {
+  color: rgb(255 255 255 / 70%);
+  transition: color 180ms ease;
+}
+
+.footerLink:hover {
+  color: var(--color-white);
+}
+
+.closedDay {
+  padding-top: 0.5rem;
+  color: rgb(255 255 255 / 50%);
+}
+
+.bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgb(255 255 255 / 10%);
+  text-align: center;
+}
+
+.copyright,
+.tagline {
+  margin: 0;
+  color: rgb(255 255 255 / 50%);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 640px) {
+  .bottom {
+    flex-direction: row;
+    text-align: start;
+  }
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

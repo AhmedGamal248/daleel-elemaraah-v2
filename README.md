@@ -1,6 +1,6 @@
 # Dalel Al Emarah — Engineering Portfolio Website
 
-A modern, responsive company portfolio website for an engineering consultancy firm. Built with React 19, Vite, TailwindCSS, Framer Motion, and React Router.
+A modern, responsive company portfolio website for an engineering consultancy firm. Built with React 19, Vite, CSS Modules, Framer Motion, and React Router.
 
 ## Features
 
@@ -19,7 +19,7 @@ A modern, responsive company portfolio website for an engineering consultancy fi
 | React 19 | UI framework |
 | Vite | Build tool & dev server |
 | React Router | Client-side routing |
-| TailwindCSS v4 | Utility-first styling |
+| CSS Modules | Component-scoped styling |
 | Framer Motion | Page & scroll animations |
 | Lucide React | Icons |
 
@@ -106,15 +106,17 @@ All sample content lives in the `/src/data` folder. Edit these files to replace 
 
 ### Color Palette
 
-Colors are defined in `src/index.css` using TailwindCSS v4 theme variables:
+Colors are defined in `src/index.css` using CSS custom properties:
 
 | Token | Hex | Usage |
 |---|---|---|
-| `primary` | `#0F4C81` | Headers, navbar, primary buttons |
-| `secondary` | `#2C7DA0` | Links, accents, secondary buttons |
+| `primary` | `#780E22` | Headers, navbar, primary buttons |
+| `secondary` | `#780E22` | Links, accents, secondary buttons |
 | `accent` | `#F4B400` | Highlights, badges, CTAs |
 | `background` | `#F8FAFC` | Page background |
 | `text` | `#1F2937` | Body text |
+
+Page and reusable component styles are scoped in their corresponding `*.module.css` files.
 
 ## Pages Overview
 

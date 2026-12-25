@@ -1,4 +1,5 @@
 import FadeIn from "../animations/FadeIn";
+import styles from "./SectionTitle.module.css";
 
 export default function SectionTitle({
   subtitle,
@@ -7,45 +8,28 @@ export default function SectionTitle({
   align = "center",
   light = false,
 }) {
-  const alignClass =
-    align === "center"
-      ? "text-center mx-auto"
-      : align === "start"
-        ? "text-start me-auto"
-        : "text-end ms-auto";
+  const alignment = {
+    center: styles.center,
+    start: styles.start,
+    end: styles.end,
+  }[align] || styles.center;
 
   return (
-    <FadeIn className={`max-w-2xl mb-12 ${alignClass}`}>
+    <FadeIn className={`${styles.sectionTitle} ${alignment}`}>
       {subtitle && (
-        <span
-          className={`inline-block text-sm font-semibold tracking-wide mb-3 ${
-            light ? "text-accent" : "text-secondary"
-          }`}
-        >
+        <span className={`${styles.subtitle} ${light ? styles.lightSubtitle : styles.darkSubtitle}`}>
           {subtitle}
         </span>
       )}
-      <h2
-        className={`text-3xl md:text-4xl font-bold mb-4 ${
-          light ? "text-white" : "text-text"
-        }`}
-      >
+      <h2 className={`${styles.title} ${light ? styles.lightText : styles.darkText}`}>
         {title}
       </h2>
       {description && (
-        <p
-          className={`text-lg leading-relaxed ${
-            light ? "text-white/80" : "text-text/70"
-          }`}
-        >
+        <p className={`${styles.description} ${light ? styles.lightDescription : styles.darkDescription}`}>
           {description}
         </p>
       )}
-      <div
-        className={`mt-4 h-1 w-16 bg-accent rounded-full ${
-          align === "center" ? "mx-auto" : align === "end" ? "ms-auto" : ""
-        }`}
-      />
+      <div className={`${styles.underline} ${align === "center" ? styles.centerUnderline : ""} ${align === "end" ? styles.endUnderline : ""}`} />
     </FadeIn>
   );
 }

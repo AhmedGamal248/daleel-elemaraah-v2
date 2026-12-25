@@ -1,29 +1,77 @@
-@import "tailwindcss";
-
-@theme {
+:root {
+  font-family: "Cairo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  color: #1f2937;
+  background: #f8fafc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
   --color-primary: #780e22;
   --color-secondary: #780e22;
   --color-accent: #f4b400;
   --color-background: #f8fafc;
   --color-text: #1f2937;
-  --font-sans: "Cairo", system-ui, -apple-system, sans-serif;
+  --color-white: #fff;
+  --color-border: #f1f3f5;
+  --shadow-card: 0 2px 8px rgb(15 23 42 / 5%);
+  --shadow-raised: 0 12px 30px rgb(15 23 42 / 12%);
 }
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-  }
+* {
+  box-sizing: border-box;
+}
 
-  body {
-    @apply bg-background text-text antialiased;
-    font-family: var(--font-sans);
-    line-height: 1.7;
-  }
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
 
-  h1,
-  h2,
-  h3,
-  h4 {
-    line-height: 1.4;
-  }
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.4;
 }

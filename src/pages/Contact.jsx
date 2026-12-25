@@ -4,6 +4,7 @@ import SectionTitle from "../components/ui/SectionTitle";
 import Button from "../components/ui/Button";
 import FadeIn from "../components/animations/FadeIn";
 import { useLanguage } from "../context/useLanguage";
+import styles from "./Contact.module.css";
 
 export default function Contact() {
   const { translations } = useLanguage();
@@ -28,77 +29,77 @@ export default function Contact() {
 
   return (
     <>
-      <section className="bg-primary py-20 md:py-28">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className={styles.hero}>
+        <div className={styles.container}>
           <FadeIn>
-            <span className="text-accent text-sm font-semibold tracking-wide">
+            <span className={styles.badge}>
               {contactPage.badge}
             </span>
-            <h1 className="text-4xl md:text-5xl font-bold text-white mt-3 mb-4">
+            <h1 className={styles.heroTitle}>
               {contactPage.title}
             </h1>
-            <p className="text-white/80 text-lg max-w-2xl">{contactPage.subtitle}</p>
+            <p className={styles.heroDescription}>{contactPage.subtitle}</p>
           </FadeIn>
         </div>
       </section>
 
-      <section className="py-20 md:py-28">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-5 gap-12">
-            <div className="lg:col-span-2">
+      <section className={styles.section}>
+        <div className={styles.container}>
+          <div className={styles.contactGrid}>
+            <div className={styles.contactInfo}>
               <SectionTitle
                 subtitle={contactPage.infoSubtitle}
                 title={contactPage.infoTitle}
                 align="start"
               />
               <FadeIn delay={0.1}>
-                <ul className="space-y-6">
-                  <li className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                      <MapPin className="w-5 h-5 text-primary" />
+                <ul className={styles.infoList}>
+                  <li className={styles.infoItem}>
+                    <div className={styles.infoIconWrap}>
+                      <MapPin className={styles.infoIcon} />
                     </div>
-                    <div>
-                      <p className="font-semibold text-text mb-1">{contactPage.address}</p>
-                      <p className="text-text/70 text-sm">{companyInfo.address}</p>
+                    <div className={styles.infoText}>
+                      <p className={styles.infoLabel}>{contactPage.address}</p>
+                      <p className={styles.infoValue}>{companyInfo.address}</p>
                     </div>
                   </li>
-                  <li className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                      <Phone className="w-5 h-5 text-primary" />
+                  <li className={styles.infoItem}>
+                    <div className={styles.infoIconWrap}>
+                      <Phone className={styles.infoIcon} />
                     </div>
-                    <div>
-                      <p className="font-semibold text-text mb-1">{contactPage.phone}</p>
+                    <div className={styles.infoText}>
+                      <p className={styles.infoLabel}>{contactPage.phone}</p>
                       <a
                         href={`tel:${companyInfo.phone}`}
-                        className="text-text/70 text-sm hover:text-primary transition-colors"
+                        className={styles.infoLink}
                         dir="ltr"
                       >
                         {companyInfo.phone}
                       </a>
                     </div>
                   </li>
-                  <li className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                      <Mail className="w-5 h-5 text-primary" />
+                  <li className={styles.infoItem}>
+                    <div className={styles.infoIconWrap}>
+                      <Mail className={styles.infoIcon} />
                     </div>
-                    <div>
-                      <p className="font-semibold text-text mb-1">{contactPage.email}</p>
+                    <div className={styles.infoText}>
+                      <p className={styles.infoLabel}>{contactPage.email}</p>
                       <a
                         href={`mailto:${companyInfo.email}`}
-                        className="text-text/70 text-sm hover:text-primary transition-colors"
+                        className={styles.infoLink}
                         dir="ltr"
                       >
                         {companyInfo.email}
                       </a>
                     </div>
                   </li>
-                  <li className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                      <Clock className="w-5 h-5 text-primary" />
+                  <li className={styles.infoItem}>
+                    <div className={styles.infoIconWrap}>
+                      <Clock className={styles.infoIcon} />
                     </div>
-                    <div>
-                      <p className="font-semibold text-text mb-1">{contactPage.hours}</p>
-                      <p className="text-text/70 text-sm">
+                    <div className={styles.infoText}>
+                      <p className={styles.infoLabel}>{contactPage.hours}</p>
+                      <p className={styles.infoValue}>
                         {ui.workingDays}: {ui.workingTime}
                       </p>
                     </div>
@@ -107,20 +108,20 @@ export default function Contact() {
               </FadeIn>
             </div>
 
-            <FadeIn delay={0.2} className="lg:col-span-3">
-              <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 md:p-10">
-                <h3 className="text-2xl font-bold text-text mb-6">{contactPage.formTitle}</h3>
+            <FadeIn delay={0.2} className={styles.formColumn}>
+              <div className={styles.formCard}>
+                <h3 className={styles.formTitle}>{contactPage.formTitle}</h3>
 
                 {submitted && (
-                  <div className="mb-6 p-4 rounded-lg bg-green-50 border border-green-200 text-green-800 text-sm">
+                  <div className={styles.successMessage}>
                     {ui.formSuccess}
                   </div>
                 )}
 
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <div className="grid sm:grid-cols-2 gap-5">
+                <form onSubmit={handleSubmit} className={styles.form}>
+                  <div className={styles.formRow}>
                     <div>
-                      <label htmlFor="name" className="block text-sm font-medium text-text mb-1.5">
+                      <label htmlFor="name" className={styles.fieldLabel}>
                         {contactPage.nameLabel} *
                       </label>
                       <input
@@ -130,12 +131,12 @@ export default function Contact() {
                         required
                         value={formData.name}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-sm"
+                        className={styles.input}
                         placeholder={contactPage.namePlaceholder}
                       />
                     </div>
                     <div>
-                      <label htmlFor="email" className="block text-sm font-medium text-text mb-1.5">
+                      <label htmlFor="email" className={styles.fieldLabel}>
                         {contactPage.emailLabel} *
                       </label>
                       <input
@@ -145,7 +146,7 @@ export default function Contact() {
                         required
                         value={formData.email}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-sm"
+                        className={styles.input}
                         placeholder={contactPage.emailPlaceholder}
                         dir="ltr"
                       />
@@ -153,7 +154,7 @@ export default function Contact() {
                   </div>
 
                   <div>
-                    <label htmlFor="phone" className="block text-sm font-medium text-text mb-1.5">
+                    <label htmlFor="phone" className={styles.fieldLabel}>
                       {contactPage.phoneLabel}
                     </label>
                     <input
@@ -162,14 +163,14 @@ export default function Contact() {
                       name="phone"
                       value={formData.phone}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-sm"
+                      className={styles.input}
                       placeholder={contactPage.phonePlaceholder}
                       dir="ltr"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="message" className="block text-sm font-medium text-text mb-1.5">
+                    <label htmlFor="message" className={styles.fieldLabel}>
                       {contactPage.messageLabel} *
                     </label>
                     <textarea
@@ -179,14 +180,14 @@ export default function Contact() {
                       rows={5}
                       value={formData.message}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-sm resize-none"
+                      className={`${styles.input} ${styles.textarea}`}
                       placeholder={contactPage.messagePlaceholder}
                     />
                   </div>
 
                   <Button type="submit" variant="primary" size="lg">
                     {ui.sendMessage}
-                    <Send className="w-4 h-4" />
+                    <Send className={styles.sendIcon} />
                   </Button>
                 </form>
               </div>
@@ -195,15 +196,15 @@ export default function Contact() {
         </div>
       </section>
 
-      <section className="pb-20 md:pb-28">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className={styles.mapSection}>
+        <div className={styles.container}>
           <FadeIn>
-            <div className="rounded-2xl overflow-hidden border border-gray-200 shadow-sm">
-              <div className="relative aspect-[21/9] min-h-[300px] bg-gray-100">
+            <div className={styles.mapFrame}>
+              <div className={styles.mapAspect}>
                 <iframe
                   title={ui.mapTitle}
                   src="https://maps.google.com/maps?q=Madinah+Saudi+Arabia&output=embed"
-                  className="absolute inset-0 w-full h-full border-0"
+                  className={styles.map}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                 />
