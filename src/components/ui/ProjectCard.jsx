@@ -11,37 +11,28 @@ export default function ProjectCard({ project, index = 0 }) {
 
   return (
     <FadeIn delay={index * 0.1}>
-      <Link
-        to={`/projects/${project.id}`}
-        className={styles.card}
-      >
+      <Link to={`/projects/${project.id}`} className={styles.card}>
         <div className={styles.imageWrap}>
           <img
             src={project.coverImage}
             alt={project.title}
             className={styles.image}
           />
-          <span className={styles.category}>
-            {categoryLabel}
-          </span>
+          <span className={styles.category}>{categoryLabel}</span>
         </div>
 
         <div className={styles.content}>
-          <h3 className={styles.title}>
-            {project.title}
-          </h3>
-          <p className={styles.description}>
-            {project.shortDescription}
-          </p>
+          <h3 className={styles.title}>{project.title}</h3>
+          <p className={styles.description}>{project.shortDescription}</p>
           <div className={styles.metadata}>
             <span className={styles.metadataItem}>
               <MapPin className={styles.metadataIcon} />
               {project.location}
             </span>
-            <span className={styles.metadataItem} dir="ltr">
+            {/* <span className={styles.metadataItem} dir="ltr">
               <Calendar className={styles.metadataIcon} />
               {project.year}
-            </span>
+            </span> */}
           </div>
         </div>
       </Link>

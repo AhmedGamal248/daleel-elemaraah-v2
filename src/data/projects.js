@@ -16,7 +16,7 @@ export const projects = [
     id: "toyota-tower",
     title: "شركة تويوتا (عبداللطيف جميل)",
     category: "architecture",
-    location: "الرياض، المملكة العربية السعودية",
+    location: "المدينة، المملكة العربية السعودية",
     year: 2023,
     coverImage:
       "https://images.unsplash.com/photo-1486325212027-8081e485255e?w=900&q=80",

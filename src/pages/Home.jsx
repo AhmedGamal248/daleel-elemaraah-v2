@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import Button from "../components/ui/Button";
 import SectionTitle from "../components/ui/SectionTitle";
@@ -7,16 +8,39 @@ import StatsSection from "../components/ui/StatsSection";
 import FadeIn from "../components/animations/FadeIn";
 import { useLanguage } from "../context/useLanguage";
 import styles from "./Home.module.css";
+import heroImageOne from "../assets/1.jpg";
+import heroImageTwo from "../assets/2.jpg";
+import heroImageThree from "../assets/3.jpg";
+
+const heroImages = [heroImageOne, heroImageTwo, heroImageThree];
 
 export default function Home() {
+  const [activeHeroImage, setActiveHeroImage] = useState(0);
   const { translations, language } = useLanguage();
   const { companyInfo, stats, services, homeContent, ui, imageAlt } = translations;
   const featuredProjects = translations.projects.filter((project) => project.featured).slice(0, 6);
 
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      setActiveHeroImage((currentImage) => (currentImage + 1) % heroImages.length);
+    }, 3000);
+
+    return () => window.clearInterval(intervalId);
+  }, []);
+
   return (
     <>
       <section className={styles.hero}>
-        <div className={styles.heroImage} />
+        <div className={styles.heroImages} aria-hidden="true">
+          {heroImages.map((image, index) => (
+            <img
+              key={image}
+              src={image}
+              alt=""
+              className={`${styles.heroImage} ${index === activeHeroImage ? styles.activeHeroImage : ""}`}
+            />
+          ))}
+        </div>
         <div className={styles.heroOverlay} />
 
         <div className={styles.heroContainer}>
