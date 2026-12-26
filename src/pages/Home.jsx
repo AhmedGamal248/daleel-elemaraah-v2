@@ -18,7 +18,7 @@ export default function Home() {
   const [activeHeroImage, setActiveHeroImage] = useState(0);
   const { translations, language } = useLanguage();
   const { companyInfo, stats, services, homeContent, ui, imageAlt } = translations;
-  const featuredProjects = translations.projects.filter((project) => project.featured).slice(0, 6);
+  const featuredProjects = translations.projects.filter((project) => project.featured);
 
   useEffect(() => {
     const intervalId = window.setInterval(() => {

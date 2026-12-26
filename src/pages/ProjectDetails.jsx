@@ -42,14 +42,18 @@ export default function ProjectDetails() {
               {project.title}
             </h1>
             <div className={styles.metadata}>
-              <span className={styles.metadataItem}>
-                <MapPin className={styles.metadataIcon} />
-                {project.location}
-              </span>
-              <span className={styles.metadataItem} dir="ltr">
-                <Calendar className={styles.metadataIcon} />
-                {project.year}
-              </span>
+              {project.location && (
+                <span className={styles.metadataItem}>
+                  <MapPin className={styles.metadataIcon} />
+                  {project.location}
+                </span>
+              )}
+              {project.year && (
+                <span className={styles.metadataItem} dir="ltr">
+                  <Calendar className={styles.metadataIcon} />
+                  {project.year}
+                </span>
+              )}
               <span className={styles.metadataItem}>
                 <Tag className={styles.metadataIcon} />
                 {categoryLabel}
@@ -72,19 +76,21 @@ export default function ProjectDetails() {
                 </p>
               </FadeIn>
 
-              <FadeIn delay={0.1}>
-                <h2 className={styles.sectionTitle}>
-                  {projectDetailsPage.scope}
-                </h2>
-                <ul className={styles.scopeList}>
-                  {project.scopeOfWork.map((item) => (
-                    <li key={item} className={styles.scopeItem}>
-                      <span className={styles.scopeDot} />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </FadeIn>
+              {project.scopeOfWork?.length > 0 && (
+                <FadeIn delay={0.1}>
+                  <h2 className={styles.sectionTitle}>
+                    {projectDetailsPage.scope}
+                  </h2>
+                  <ul className={styles.scopeList}>
+                    {project.scopeOfWork.map((item) => (
+                      <li key={item} className={styles.scopeItem}>
+                        <span className={styles.scopeDot} />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </FadeIn>
+              )}
 
               <FadeIn delay={0.2}>
                 <h2 className={styles.galleryTitle}>
@@ -110,36 +116,44 @@ export default function ProjectDetails() {
             <div>
               <FadeIn delay={0.15} className={styles.sidebar}>
                 <div className={styles.infoCard}>
-                  <h3 className={styles.infoTitle}>
-                    {projectDetailsPage.technologies}
-                  </h3>
-                  <div className={styles.technologies}>
-                    {project.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className={styles.technology}
-                        dir="ltr"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
+                  {project.technologies?.length > 0 && (
+                    <>
+                      <h3 className={styles.infoTitle}>
+                        {projectDetailsPage.technologies}
+                      </h3>
+                      <div className={styles.technologies}>
+                        {project.technologies.map((tech) => (
+                          <span
+                            key={tech}
+                            className={styles.technology}
+                            dir="ltr"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </>
+                  )}
 
                   <div className={styles.projectFacts}>
-                    <div>
-                      <span className={styles.factLabel}>
-                        {projectDetailsPage.location}
-                      </span>
-                      <p className={styles.factValue}>{project.location}</p>
-                    </div>
-                    <div>
-                      <span className={styles.factLabel}>
-                        {projectDetailsPage.year}
-                      </span>
-                      <p className={styles.factValue} dir="ltr">
-                        {project.year}
-                      </p>
-                    </div>
+                    {project.location && (
+                      <div>
+                        <span className={styles.factLabel}>
+                          {projectDetailsPage.location}
+                        </span>
+                        <p className={styles.factValue}>{project.location}</p>
+                      </div>
+                    )}
+                    {project.year && (
+                      <div>
+                        <span className={styles.factLabel}>
+                          {projectDetailsPage.year}
+                        </span>
+                        <p className={styles.factValue} dir="ltr">
+                          {project.year}
+                        </p>
+                      </div>
+                    )}
                     <div>
                       <span className={styles.factLabel}>
                         {projectDetailsPage.category}

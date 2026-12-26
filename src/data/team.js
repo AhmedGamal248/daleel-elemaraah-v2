@@ -1,13 +1,15 @@
 import abdulrahmanPhoto from "../assets/team_work/abdulrahman.jpeg";
 import abdullahPhoto from "../assets/team_work/abdullah.jpeg";
-import abdelazezPhoto from "../assets/team_work/abdelazez_elharby.jpeg";
+import ahmedElshenawyPhoto from "../assets/team_work/ahmed-el-shenawy.jpeg";
 import abdul3anyPhoto from "../assets/team_work/abdul3any.jpeg";
-import ahmedPhoto from "../assets/team_work/ahmed_sdor_eldeen.jpeg";
-import aymanPhoto from "../assets/team_work/ayman_elhatmy.jpeg";
 import faredPhoto from "../assets/team_work/fared_nofal.jpeg";
-import hossamPhoto from "../assets/team_work/hossam.jpeg";
+import hossamPhoto from "../assets/team_work/hossam.png";
 import waleedPhoto from "../assets/team_work/waleed.jpeg";
 import mohamedPhoto from "../assets/team_work/mohamed.jpeg";
+import aymanPhoto from "../assets/team_work/ayman_elhatmy.jpeg";
+import ebrahimPhoto from "../assets/team_work/ebrahim.jpeg";
+import ahmedPhoto from "../assets/team_work/ahmed_sdor_eldeen.jpeg";
+import abdelazezPhoto from "../assets/team_work/abdelazez_elharby.jpeg";
 
 export const teamMembers = [
   {
@@ -21,63 +23,76 @@ export const teamMembers = [
     id: "abdullah-al-zahri",
     name: "م. عبدالله الزهري",
     position: "مدير قسم الهندسة الكهربائية",
-    bio: "مهندسة معمارية حائزة على جوائز، متخصصة في المشاريع التجارية والمتعددة الاستخدامات المستدامة. حاصلة على شهادة LEED AP.",
+    bio: "",
     photo: abdullahPhoto,
   },
   {
-    id: "omar-khalil",
-    name: "م. عبدالعزيز الحربي",
-    position: "مهندس مدني أول",
-    bio: "خبير في هندسة الجسور والتدعيم الإنشائي والبنية التحتية الثقيلة. قاد سابقاً مشاريع نقل كبرى لجهات حكومية.",
-    photo: abdelazezPhoto,
+    id: "ahmed-el-shenawy",
+    name: "م. أحمد الشناوي",
+    position: "مدير قسم الهندسة المعمارية",
+    bio: "",
+    photo: ahmedElshenawyPhoto,
   },
   {
-    id: "fatima-al-otaibi",
+    id: "abdulghany-ali",
     name: "م. عبدالغني علي",
-    position: "رئيسة قسم الهندسة الكهربائية",
-    bio: "متخصصة في أنظمة المباني الذكية وتكامل الطاقة المتجددة والتصميم الكهربائي للمنشآt الصحية. خبرة ميدانية تزيد على 15 عاماً.",
+    position: "مدير قسم الهندسة المدنية",
+    bio: "",
     photo: abdul3anyPhoto,
   },
   {
-    id: "khalid-mansour",
-    name: "م. أحمد صدور الدين ",
-    position: "مدير المشاريع",
-    bio: "مدير مشاريع معتمد (PMP) بسجل حافل في تسليم مشاريع متعددة التخصصات في الوقت المحدد وضمن الميزانية.",
-    photo: ahmedPhoto,
+    id: "fared-nofal",
+    name: "م. فريد نوفال",
+    position: "مدير قسم الهندسة المكيانيكية",
+    bio: "",
+    photo: faredPhoto,
+  },
+  {
+    id: "hossam-eldin-gamal",
+    name: "م. حسام الدين جمال",
+    position: "مدير قسم المساحة",
+    bio: "",
+    photo: hossamPhoto,
+  },
+  {
+    id: "waleed-al-badri",
+    name: "م. وليد البدري ",
+    position: "مهندس مدني",
+    bio: "",
+    photo: waleedPhoto,
+  },
+  {
+    id: "mohamed-abdelrazak",
+    name: "م. محمد عبدالرازق ",
+    position: "مهندس معماري",
+    bio: "",
+    photo: mohamedPhoto,
   },
   {
     id: "layla-abdullah",
     name: "م. ايمن الحاتمي",
-    position: "مديرة الإشراف على التنفيذ",
-    bio: "تشرف على مراقبة الجودة والامتثال للسلامة في جميع المشاريع النشطة. مهندسة موقع سابقة بخبرة عميقة في ممارسات البناء المحلية.",
+    position: "مهندس معماري",
     photo: aymanPhoto,
   },
   {
-    id: "fared-nofal",
-    name: "م. حسام الدين جمال",
+    id: "ebrahim-alqsas",
+    name: "م.ابراهيم القصاص ",
     position: "مهندس مدني",
-    bio: "خبير في هندسة الجسور والتدعيم الإنشائي والبنية التحتية الثقيلة. قاد سابقاً مشاريع نقل كبرى لجهات حكومية.",
-    photo: hossamPhoto,
+    bio: "",
+    photo: ebrahimPhoto,
   },
   {
-    id: "fared-nofal",
-    name: "م. فارس نوفال",
-    position: "مهندس مدني",
-    bio: "خبير في هندسة الجسور والتدعيم الإنشائي والبنية التحتية الثقيلة. قاد سابقاً مشاريع نقل كبرى لجهات حكومية.",
-    photo: faredPhoto,
+    id: "khalid-mansour",
+    name: "م. أحمد صدور الدين ",
+    position: " مهندس ميكانيكا",
+    bio: "",
+    photo: ahmedPhoto,
   },
   {
-    id: "fared-nofal",
-    name: "م. محمد عبدالرازق ",
-    position: "مهندس مدني",
-    bio: "خبير في هندسة الجسور والتدعيم الإنشائي والبنية التحتية الثقيلة. قاد سابقاً مشاريع نقل كبرى لجهات حكومية.",
-    photo: mohamedPhoto,
-  },
-  {
-    id: "fared-nofal",
-    name: "م. وليد البدري ",
-    position: "مهندس مدني",
-    bio: "خبير في هندسة الجسور والتدعيم الإنشائي والبنية التحتية الثقيلة. قاد سابقاً مشاريع نقل كبرى لجهات حكومية.",
-    photo: waleedPhoto,
+    id: "omar-khalil",
+    name: "م. عبدالعزيز الحربي",
+    position: "فني مدني",
+    bio: "",
+    photo: abdelazezPhoto,
   },
 ];

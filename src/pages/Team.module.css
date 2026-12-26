@@ -33,6 +33,17 @@
   padding-block: 5rem;
 }
 
+.teamLayout {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.featuredMember {
+  width: min(100%, 20rem);
+  margin-inline: auto;
+}
+
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -52,6 +63,6 @@
 
 @media (min-width: 1024px) {
   .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

@@ -1,3 +1,9 @@
+import architectureImage from "../assets/Services/Architecture.png";
+import civilEngineeringImage from "../assets/Services/Civil-Engineering.png";
+import electricalEngineeringImage from "../assets/Services/Electrical-Engineering.png";
+import projectManagementImage from "../assets/Services/project-manegment.jpg";
+import constructionSupervisionImage from "../assets/Services/Supervision-of-implementation.png";
+
 export const services = [
   {
     id: "architectural-engineering",
@@ -13,7 +19,7 @@ export const services = [
       "الامتثال لاشتراطات البناء والكود",
       "استراتيجيات التصميم المستدام",
     ],
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80",
+    image: architectureImage,
     icon: "Building2",
   },
   {
@@ -30,7 +36,7 @@ export const services = [
       "تصميم الأساسات والجدران الساندة",
       "تصميم شبكات الصرف والهيدرولوجيا",
     ],
-    image: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&q=80",
+    image: civilEngineeringImage,
     icon: "HardHat",
   },
   {
@@ -47,7 +53,7 @@ export const services = [
       "حلول الطاقة المتجددة",
       "حسابات الأحمال وجداول اللوحات",
     ],
-    image: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800&q=80",
+    image: electricalEngineeringImage,
     icon: "Zap",
   },
   {
@@ -64,7 +70,7 @@ export const services = [
       "برامج ضمان الجودة",
       "تقارير التقدم والتوثيق",
     ],
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc862b2?w=800&q=80",
+    image: projectManagementImage,
     icon: "ClipboardList",
   },
   {
@@ -81,7 +87,7 @@ export const services = [
       "مراجعة الاستفسارات والتسليمات",
       "توثيق مخططات التنفيذ النهائية",
     ],
-    image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80",
+    image: constructionSupervisionImage,
     icon: "Eye",
   },
 ];

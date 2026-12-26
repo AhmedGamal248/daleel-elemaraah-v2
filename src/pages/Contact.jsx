@@ -32,12 +32,8 @@ export default function Contact() {
       <section className={styles.hero}>
         <div className={styles.container}>
           <FadeIn>
-            <span className={styles.badge}>
-              {contactPage.badge}
-            </span>
-            <h1 className={styles.heroTitle}>
-              {contactPage.title}
-            </h1>
+            <span className={styles.badge}>{contactPage.badge}</span>
+            <h1 className={styles.heroTitle}>{contactPage.title}</h1>
             <p className={styles.heroDescription}>{contactPage.subtitle}</p>
           </FadeIn>
         </div>
@@ -113,9 +109,7 @@ export default function Contact() {
                 <h3 className={styles.formTitle}>{contactPage.formTitle}</h3>
 
                 {submitted && (
-                  <div className={styles.successMessage}>
-                    {ui.formSuccess}
-                  </div>
+                  <div className={styles.successMessage}>{ui.formSuccess}</div>
                 )}
 
                 <form onSubmit={handleSubmit} className={styles.form}>
@@ -203,7 +197,7 @@ export default function Contact() {
               <div className={styles.mapAspect}>
                 <iframe
                   title={ui.mapTitle}
-                  src="https://maps.google.com/maps?q=Madinah+Saudi+Arabia&output=embed"
+                  src={`https://maps.google.com/maps?q=${companyInfo.latitude},${companyInfo.longitude}&output=embed`}
                   className={styles.map}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"

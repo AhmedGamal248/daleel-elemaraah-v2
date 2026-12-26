@@ -35,7 +35,7 @@ export const ui = {
   contactInfo: "معلومات التواصل",
   workingHours: "ساعات العمل",
   workingDays: "السبت – الخميس",
-  workingTime: "8:00 ص – 5:00 م",
+  workingTime: "9:00 ص – 5:00 م",
   closedWeekend: "مغلق يوم الجمعة",
   mapTitle: "موقع المكتب",
   featuresTitle: "أهم المميزات",
@@ -48,7 +48,7 @@ export const homeContent = {
   aboutSubtitle: "من نحن",
   aboutTitle: "نبني المستقبل بدقة ونزاهة",
   aboutPreview:
-    "على مدار أكثر من خمسة عشر عاماً، تقف دليل العمارة في طليعة الابتكار الهندسي في المملكة. يقدّم فريقنا متعدد التخصصات حلولاً متكاملة من التصميم المبدئي وحتى الإشراف على التنفيذ.",
+    "على مدار أكثر من خمسة  أعوام، تقف دليل العمارة في طليعة الابتكار الهندسي في المملكة. يقدّم فريقنا متعدد التخصصات حلولاً متكاملة من التصميم المبدئي وحتى الإشراف على التنفيذ.",
   aboutCta: "المزيد عن الشركة",
   servicesSubtitle: "خدماتنا",
   servicesTitle: "حلول هندسية شاملة",
@@ -56,8 +56,7 @@ export const homeContent = {
     "من التصميم المعماري إلى الإشراف الميداني، نوفر طيفاً كاملاً من خدمات الاستشارات الهندسية.",
   projectsSubtitle: "معرض الأعمال",
   projectsTitle: "مشاريع مميزة",
-  projectsDescription:
-    "استعرض مجموعة من أبرز مشاريعنا في مجالات الهندسة المعمارية والمدنية والكهربائية.",
+  projectsDescription: "استعرض مجموعة من أبرز مشاريعنا المعمارية.",
   ctaSubtitle: "ابدأ الآن",
   ctaTitle: "هل أنت مستعد لبدء مشروعك القادم؟",
   ctaDescription:
@@ -75,10 +74,12 @@ export const aboutPage = {
   missionTitle: "رسالتنا",
   valuesSubtitle: "ما يحرّكنا",
   valuesTitle: "قيمنا",
-  valuesDescription: "هذه المبادئ توجه كل مشروع ننفذه وكل علاقة نبنيها مع عملائنا.",
+  valuesDescription:
+    "هذه المبادئ توجه كل مشروع ننفذه وكل علاقة نبنيها مع عملائنا.",
   timelineSubtitle: "مسيرتنا",
   timelineTitle: "محطاتنا الرئيسية",
-  timelineDescription: "أبرز المحطات في نمونا من شركة ناشئة إلى شريك هندسي موثوق.",
+  timelineDescription:
+    "أبرز المحطات في نمونا من شركة ناشئة إلى شريك هندسي موثوق.",
 };
 
 export const servicesPage = {
@@ -94,10 +95,10 @@ export const servicesPage = {
 export const projectsPage = {
   badge: "معرض الأعمال",
   title: "مشاريعنا",
-  subtitle: "عرض لتميزنا الهندسي في مشاريع معمارية ومدنية وكهربائية.",
+  subtitle: "استكشف مجموعة من مشاريعنا المعمارية.",
   sectionSubtitle: "المعرض",
   sectionTitle: "محفظة المشاريع",
-  sectionDescription: "صفِّ المشاريع حسب التخصص لاستكشاف أعمالنا في كل مجال.",
+  sectionDescription: "تعرّف على مشاريعنا المعمارية وصورها.",
 };
 
 export const projectDetailsPage = {
@@ -113,7 +114,8 @@ export const projectDetailsPage = {
 export const teamPage = {
   badge: "فريقنا",
   title: "فريق العمل",
-  subtitle: "فريق متعدد التخصصات من مهندسين مرخّصين ومديري مشاريع ملتزمين بتحقيق نتائج استثنائية.",
+  subtitle:
+    "فريق متعدد التخصصات من مهندسين مرخّصين ومديري مشاريع ملتزمين بتحقيق نتائج استثنائية.",
   sectionSubtitle: "القيادة والخبرة",
   sectionTitle: "المهندسون وراء نجاحنا",
   sectionDescription:
@@ -123,7 +125,8 @@ export const teamPage = {
 export const contactPage = {
   badge: "تواصل معنا",
   title: "تواصل معنا",
-  subtitle: "لديك مشروع في ذهنك؟ يسعدنا سماعك. تواصل معنا وسنرد خلال يوم عمل واحد.",
+  subtitle:
+    "لديك مشروع في ذهنك؟ يسعدنا سماعك. تواصل معنا وسنرد خلال يوم عمل واحد.",
   infoSubtitle: "معلومات التواصل",
   infoTitle: "لنبني معاً",
   address: "العنوان",

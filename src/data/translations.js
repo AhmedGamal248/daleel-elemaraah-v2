@@ -15,6 +15,88 @@ import { services } from "./services";
 import { projects, projectCategories, categoryLabels } from "./projects";
 import { teamMembers } from "./team";
 
+const englishProjects = projects.map(
+  ({ titleEn, shortDescriptionEn, descriptionEn, ...project }) => ({
+    ...project,
+    title: titleEn,
+    shortDescription: shortDescriptionEn,
+    description: descriptionEn,
+  }),
+);
+
+const englishTeamMemberTranslations = {
+  "abdulrahman-al-alfaqiri": {
+    name: "Eng. Dr. Abdulrahman Al-Faqiri",
+    position: "General Manager & CEO",
+    bio: "Over 15 years of experience in applied civil engineering; holds a PhD in Engineering Management from Old Dominion University, USA.",
+  },
+  "abdullah-al-zahri": {
+    name: "Eng. Abdullah Al-Zahri",
+    position: "Head of Electrical Engineering",
+    bio: "",
+  },
+  "ahmed-el-shenawy": {
+    name: "Eng. Ahmed El-Shenawy",
+    position: "Head of Architectural Engineering",
+    bio: "",
+  },
+  "abdulghany-ali": {
+    name: "Eng. Abdulghany Ali",
+    position: "Head of Civil Engineering",
+    bio: "",
+  },
+  "fared-nofal": {
+    name: "Eng. Fareed Nofal",
+    position: "Head of Mechanical Engineering",
+    bio: "",
+  },
+  "hossam-eldin-gamal": {
+    name: "Eng. Hossam Eldin Gamal",
+    position: "Head of Surveying",
+    bio: "",
+  },
+  "waleed-al-badri": {
+    name: "Eng. Waleed Al-Badri",
+    position: "Civil Engineer",
+    bio: "",
+  },
+  "mohamed-abdelrazak": {
+    name: "Eng. Mohamed Abdelrazak",
+    position: "Architect",
+    bio: "",
+  },
+  "layla-abdullah": {
+    name: "Eng. Ayman Al-Hatmi",
+    position: "Architect",
+    bio: "",
+  },
+  "ebrahim-alqsas": {
+    name: "Eng. Ibrahim Al-Qassas",
+    position: "Civil Engineer",
+    bio: "",
+  },
+  "khalid-mansour": {
+    name: "Eng. Ahmed Sedor El-Deen",
+    position: "Mechanical Engineer",
+    bio: "",
+  },
+  "omar-khalil": {
+    name: "Eng. Abdulaziz Al-Harbi",
+    position: "Civil Technician",
+    bio: "",
+  },
+};
+
+const englishTeamMembers = teamMembers.map((member) => {
+  const translation = englishTeamMemberTranslations[member.id];
+
+  if (!translation) {
+    throw new Error(`Missing English translation for team member "${member.id}".`);
+  }
+
+  return { ...member, ...translation };
+});
+
 const arabic = {
   siteTitle: "دليل العمارة | استشارات هندسية",
   siteDescription:
@@ -158,7 +240,7 @@ const english = {
     contactInfo: "Contact Information",
     workingHours: "Working Hours",
     workingDays: "Saturday – Thursday",
-    workingTime: "8:00 AM – 5:00 PM",
+    workingTime: "9:00 AM – 5:00 PM",
     closedWeekend: "Closed on Friday",
     mapTitle: "Office location",
     featuresTitle: "Key Features",
@@ -178,8 +260,7 @@ const english = {
       "From architectural design to on-site supervision, we offer a full range of engineering consultancy services.",
     projectsSubtitle: "Our Portfolio",
     projectsTitle: "Featured Projects",
-    projectsDescription:
-      "Explore some of our leading projects in architectural, civil, and electrical engineering.",
+    projectsDescription: "Explore a selection of our architectural projects.",
     ctaSubtitle: "Get Started",
     ctaTitle: "Ready to start your next project?",
     ctaDescription:
@@ -217,12 +298,10 @@ const english = {
   projectsPage: {
     badge: "Our Portfolio",
     title: "Our Projects",
-    subtitle:
-      "A showcase of our engineering excellence across architectural, civil, and electrical projects.",
+    subtitle: "Explore a selection of our architectural projects.",
     sectionSubtitle: "Portfolio",
     sectionTitle: "Project Portfolio",
-    sectionDescription:
-      "Filter projects by discipline to explore our work in each field.",
+    sectionDescription: "Explore our architectural projects and their images.",
   },
   projectDetailsPage: {
     overview: "Project Overview",
@@ -351,189 +430,15 @@ const english = {
       icon: services[4].icon,
     },
   ],
-  projects: [
-    {
-      id: "riyadh-tower-complex",
-      title: "Riyadh Tower Complex",
-      category: "architecture",
-      location: "Riyadh, Saudi Arabia",
-      year: 2023,
-      coverImage: projects[0].coverImage,
-      shortDescription:
-        "A 42-story mixed-use tower with sustainable design and LEED Gold certification.",
-      description:
-        "Riyadh Tower Complex is a landmark in the heart of the capital. Our team led the architectural work from concept through construction documents, integrating advanced facade systems, optimized floor plates, and efficient MEP coordination.",
-      scopeOfWork: [
-        "Full architectural design and documentation",
-        "Facade engineering and material specification",
-        "BIM coordination with MEP consultants",
-        "Permit submission and authority approval support",
-      ],
-      technologies: projects[0].technologies,
-      gallery: projects[0].gallery,
-      featured: true,
-    },
-    {
-      id: "eastern-bridge-expansion",
-      title: "Eastern Region Bridge Expansion",
-      category: "civil",
-      location: "Dammam, Saudi Arabia",
-      year: 2022,
-      coverImage: projects[1].coverImage,
-      shortDescription:
-        "Expansion and structural reinforcement of a major bridge to accommodate growing traffic.",
-      description:
-        "This project involved the structural assessment and expansion of a vital bridge on a major traffic corridor. Our civil engineers designed new pile foundations, deck widening, and seismic reinforcement while maintaining partial traffic flow during construction.",
-      scopeOfWork: [
-        "Structural assessment and load analysis",
-        "Bridge widening design",
-        "Foundation strengthening",
-        "Construction staging plans",
-      ],
-      technologies: projects[1].technologies,
-      gallery: projects[1].gallery,
-      featured: true,
-    },
-    {
-      id: "smart-campus-electrical",
-      title: "Smart Electrical Campus Network",
-      category: "electrical",
-      location: "Jeddah, Saudi Arabia",
-      year: 2024,
-      coverImage: projects[2].coverImage,
-      shortDescription:
-        "Integrated smart electrical infrastructure for a 50-hectare campus expansion.",
-      description:
-        "We designed a comprehensive electrical distribution network for a new campus wing, including smart metering, solar integration, and centralized building management systems to optimize energy use.",
-      scopeOfWork: [
-        "Medium- and low-voltage network design",
-        "Solar power system integration",
-        "BMS and smart metering infrastructure",
-        "Emergency and backup power systems",
-      ],
-      technologies: projects[2].technologies,
-      gallery: projects[2].gallery,
-      featured: true,
-    },
-    {
-      id: "luxury-villa-estate",
-      title: "Luxury Villa Estate",
-      category: "architecture",
-      location: "Al Khobar, Saudi Arabia",
-      year: 2021,
-      coverImage: projects[3].coverImage,
-      shortDescription:
-        "A luxury residential design blending contemporary architecture with local identity.",
-      description:
-        "A 2,400 m² luxury villa designed with open-plan living, internal courtyards, and high-end finishes. Our team managed the full design cycle, including landscape coordination and interior planning.",
-      scopeOfWork: [
-        "Architectural design and 3D visualization",
-        "Interior planning coordination",
-        "Landscape integration",
-        "Construction supervision",
-      ],
-      technologies: projects[3].technologies,
-      gallery: projects[3].gallery,
-      featured: true,
-    },
-    {
-      id: "industrial-warehouse-complex",
-      title: "Industrial Warehouse Complex",
-      category: "civil",
-      location: "Jubail, Saudi Arabia",
-      year: 2020,
-      coverImage: projects[4].coverImage,
-      shortDescription:
-        "A pre-engineered steel warehouse with expansive spaces and advanced logistics infrastructure.",
-      description:
-        "Design and supervision of a 45,000 m² logistics center featuring pre-engineered metal buildings, heavy-duty concrete floors, and extensive drainage networks in Jubail Industrial City.",
-      scopeOfWork: [
-        "Steel structure design",
-        "Foundation and slab engineering",
-        "Site grading and drainage",
-        "Construction supervision",
-      ],
-      technologies: projects[4].technologies,
-      gallery: projects[4].gallery,
-      featured: true,
-    },
-    {
-      id: "hospital-power-upgrade",
-      title: "Hospital Electrical Upgrade",
-      category: "electrical",
-      location: "Madinah, Saudi Arabia",
-      year: 2019,
-      coverImage: projects[5].coverImage,
-      shortDescription:
-        "A critical electrical infrastructure upgrade for a 300-bed hospital.",
-      description:
-        "A critical electrical upgrade including new main switchgear, backup UPS systems, generator synchronization, and medical isolated power circuits compliant with healthcare facility standards.",
-      scopeOfWork: [
-        "Main switchgear replacement",
-        "UPS and generator synchronization",
-        "Medical isolated power circuits",
-        "Healthcare facility code compliance",
-      ],
-      technologies: projects[5].technologies,
-      gallery: projects[5].gallery,
-      featured: false,
-    },
-  ],
+  projects: englishProjects,
   projectCategories: [
     { key: "all", label: "All" },
     { key: "architecture", label: "Architecture" },
-    { key: "civil", label: "Civil" },
-    { key: "electrical", label: "Electrical" },
   ],
   categoryLabels: {
     architecture: "Architecture",
-    civil: "Civil",
-    electrical: "Electrical",
   },
-  teamMembers: [
-    {
-      id: "abdulrahman-al-alfaqiri",
-      name: "Eng. Abdulrahman Al-Alfaqiri",
-      position: "General Manager & Principal Engineer",
-      bio: "More than 15 years leading major infrastructure and commercial projects in the Kingdom. Licensed specialist in structural engineering and project management.",
-      photo: teamMembers[0].photo,
-    },
-    {
-      id: "abdullah-al-zahri",
-      name: "Eng. Abdullah Al-Zahri",
-      position: "Head of Electrical Engineering",
-      bio: "Award-winning electrical engineer specializing in sustainable commercial and mixed-use projects. LEED AP certified.",
-      photo: teamMembers[1].photo,
-    },
-    {
-      id: "omar-khalil",
-      name: "Eng. Omar Khalil",
-      position: "Senior Civil Engineer",
-      bio: "Expert in bridge engineering, structural reinforcement, and heavy infrastructure. Previously led major government transportation projects.",
-      photo: teamMembers[2].photo,
-    },
-    {
-      id: "fatima-al-otaibi",
-      name: "Eng. Fatima Al-Otaibi",
-      position: "Head of Electrical Engineering",
-      bio: "Specialist in smart building systems, renewable energy integration, and electrical design for healthcare facilities. More than 15 years of field experience.",
-      photo: teamMembers[3].photo,
-    },
-    {
-      id: "khalid-mansour",
-      name: "Eng. Khalid Mansour",
-      position: "Project Manager",
-      bio: "PMP-certified project manager with a strong record of delivering multidisciplinary projects on time and within budget.",
-      photo: teamMembers[4].photo,
-    },
-    {
-      id: "layla-abdullah",
-      name: "Eng. Layla Abdullah",
-      position: "Construction Supervision Manager",
-      bio: "Oversees quality control and safety compliance across all active projects. Former site engineer with deep expertise in local construction practices.",
-      photo: teamMembers[5].photo,
-    },
-  ],
+  teamMembers: englishTeamMembers,
   imageAlt: {
     engineeringTeam: "Engineering team working on a project",
     engineeringOffice: "Engineering office",

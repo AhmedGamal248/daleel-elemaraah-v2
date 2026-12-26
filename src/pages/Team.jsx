@@ -31,10 +31,21 @@ export default function Team() {
             title={teamPage.sectionTitle}
             description={teamPage.sectionDescription}
           />
-          <div className={styles.grid}>
-            {teamMembers.map((member, index) => (
-              <TeamCard key={member.id} member={member} index={index} />
-            ))}
+          <div className={styles.teamLayout}>
+            {teamMembers.length > 0 && (
+              <div className={styles.featuredMember}>
+                <TeamCard member={teamMembers[0]} />
+              </div>
+            )}
+            <div className={styles.grid}>
+              {teamMembers.slice(1).map((member, index) => (
+                <TeamCard
+                  key={member.id}
+                  member={member}
+                  index={index + 1}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </section>
