@@ -91,7 +91,9 @@ const englishTeamMembers = teamMembers.map((member) => {
   const translation = englishTeamMemberTranslations[member.id];
 
   if (!translation) {
-    throw new Error(`Missing English translation for team member "${member.id}".`);
+    throw new Error(
+      `Missing English translation for team member "${member.id}".`,
+    );
   }
 
   return { ...member, ...translation };
@@ -148,7 +150,7 @@ const english = {
   ],
   aboutContent: {
     story:
-      "Founded in 2009 with a clear vision, Dalel Al Emarah delivers integrated engineering solutions that combine technical precision with design innovation. Starting with a small team of passionate engineers, the company has grown over more than fifteen years into a trusted partner for government entities, real estate developers, and private-sector clients across the Kingdom.",
+      "Founded in 2022 with a clear vision, Dalel Al Emarah delivers integrated engineering solutions that combine technical precision with design innovation. Starting with a small team of passionate engineers, the company has grown over more than fifteen years into a trusted partner for government entities, real estate developers, and private-sector clients across the Kingdom.",
     vision:
       "To be the region's leading engineering partner and set new standards in design, sustainability, and project delivery.",
     mission:
@@ -182,26 +184,22 @@ const english = {
     ],
     timeline: [
       {
-        year: "2009",
+        year: "2022",
         event: "Company founded in Riyadh with a team of five engineers.",
       },
       {
-        year: "2013",
+        year: "2023",
         event:
           "Expanded services to include electrical engineering and project management.",
       },
       {
-        year: "2017",
-        event: "Opened a second branch and completed our 100th major project.",
-      },
-      {
-        year: "2021",
+        year: "2024",
         event:
           "Achieved ISO 9001 certification for quality management systems.",
       },
       {
-        year: "2024",
-        event: "Completed more than 250 projects across the Kingdom.",
+        year: "2026",
+        event: "Completed more than 1000 projects across the Kingdom.",
       },
     ],
   },
@@ -265,7 +263,7 @@ const english = {
     ctaTitle: "Ready to start your next project?",
     ctaDescription:
       "Let's discuss how our engineering expertise can turn your vision into reality. Contact us today for a free consultation.",
-    trustedSince: "A trusted partner since 2009",
+    trustedSince: "A trusted partner",
   },
   aboutPage: {
     badge: "About Us",
@@ -357,8 +355,10 @@ const english = {
     messageMax: "Message must be 5,000 characters or fewer.",
     sending: "Sending...",
     sendFailed: "We couldn't send your message. Please try again later.",
-    networkError: "Couldn't connect to the service. Check your connection and try again.",
-    missingConfiguration: "The contact form isn't configured yet. Please contact us by phone or email.",
+    networkError:
+      "Couldn't connect to the service. Check your connection and try again.",
+    missingConfiguration:
+      "The contact form isn't configured yet. Please contact us by phone or email.",
     emailSubject: "New website contact message - Dalel Al Emarah",
   },
   services: [
