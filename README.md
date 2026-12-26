@@ -54,6 +54,16 @@ npm run preview
 
 The production build will be output to the `dist/` folder.
 
+### Contact Form
+
+The contact form uses [Web3Forms](https://web3forms.com/) with client-side validation from React Hook Form and Yup. Create an Access Key for the company inbox, then set it in `.env.local`:
+
+```env
+VITE_WEB3FORMS_ACCESS_KEY=your_web3forms_access_key
+```
+
+The Access Key is tied to the recipient email configured in Web3Forms. For Vercel deployments, add `VITE_WEB3FORMS_ACCESS_KEY` to the project's Environment Variables for each deployment environment. Vite embeds `VITE_` variables in the client bundle; use a Web3Forms Access Key intended for browser use and restrict its allowed domain in Web3Forms when available.
+
 ## Project Structure
 
 ```

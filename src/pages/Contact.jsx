@@ -1,5 +1,9 @@
-import { useState } from "react";
-import { Mail, Phone, MapPin, Clock, Send } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Mail, Phone, MapPin, Clock, Send, X } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { useForm } from "react-hook-form";
+import * as yup from "yup";
 import SectionTitle from "../components/ui/SectionTitle";
 import Button from "../components/ui/Button";
 import FadeIn from "../components/animations/FadeIn";
@@ -9,22 +13,135 @@ import styles from "./Contact.module.css";
 export default function Contact() {
   const { translations } = useLanguage();
   const { companyInfo, contactPage, ui } = translations;
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    message: "",
+  const navigate = useNavigate();
+  const [submissionStatus, setSubmissionStatus] = useState(null);
+  const successDialogRef = useRef(null);
+  const schema = useMemo(
+    () =>
+      yup.object({
+        name: yup
+          .string()
+          .trim()
+          .required(contactPage.nameRequired)
+          .min(2, contactPage.nameMin)
+          .max(100, contactPage.nameMax),
+        email: yup
+          .string()
+          .trim()
+          .required(contactPage.emailRequired)
+          .email(contactPage.emailInvalid)
+          .max(254, contactPage.emailMax),
+        phone: yup
+          .string()
+          .trim()
+          .notRequired()
+          .matches(/^\+?[\d\s().-]+$/, {
+            message: contactPage.phoneInvalid,
+            excludeEmptyString: true,
+          })
+          .test(
+            "phone-digit-count",
+            contactPage.phoneDigits,
+            (value) => {
+              if (!value) return true;
+              const digitCount = value.replace(/\D/g, "").length;
+              return digitCount >= 7 && digitCount <= 15;
+            },
+          ),
+        message: yup
+          .string()
+          .trim()
+          .required(contactPage.messageRequired)
+          .min(10, contactPage.messageMin)
+          .max(5000, contactPage.messageMax),
+      }),
+    [contactPage],
+  );
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: yupResolver(schema),
+    mode: "onBlur",
+    reValidateMode: "onChange",
+    defaultValues: { name: "", email: "", phone: "", message: "" },
   });
-  const [submitted, setSubmitted] = useState(false);
 
-  const handleChange = (e) => {
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  useEffect(() => {
+    const dialog = successDialogRef.current;
+    if (submissionStatus?.type === "success" && dialog && !dialog.open) {
+      dialog.showModal();
+      const timeoutId = window.setTimeout(() => navigate("/"), 4000);
+      return () => window.clearTimeout(timeoutId);
+    }
+  }, [submissionStatus, navigate]);
+
+  const handleSuccessDialogClose = () => {
+    setSubmissionStatus(null);
+    navigate("/");
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setSubmitted(true);
-    setFormData({ name: "", email: "", phone: "", message: "" });
+  const handleFormSubmit = async (values) => {
+    setSubmissionStatus(null);
+    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+
+    if (!accessKey) {
+      setSubmissionStatus({
+        type: "error",
+        message: contactPage.missingConfiguration,
+      });
+      return;
+    }
+
+    let response;
+    try {
+      response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: contactPage.emailSubject,
+          from_name: companyInfo.name,
+          name: values.name.trim(),
+          email: values.email.trim(),
+          phone: values.phone.trim(),
+          message: values.message.trim(),
+        }),
+      });
+    } catch {
+      setSubmissionStatus({
+        type: "error",
+        message: contactPage.networkError,
+      });
+      return;
+    }
+
+    let result;
+    try {
+      result = await response.json();
+    } catch {
+      setSubmissionStatus({
+        type: "error",
+        message: contactPage.sendFailed,
+      });
+      return;
+    }
+
+    if (!response.ok || !result.success) {
+      setSubmissionStatus({
+        type: "error",
+        message: contactPage.sendFailed,
+      });
+      return;
+    }
+
+    reset();
+    setSubmissionStatus({ type: "success", message: ui.formSuccess });
   };
 
   return (
@@ -108,11 +225,22 @@ export default function Contact() {
               <div className={styles.formCard}>
                 <h3 className={styles.formTitle}>{contactPage.formTitle}</h3>
 
-                {submitted && (
-                  <div className={styles.successMessage}>{ui.formSuccess}</div>
+                {submissionStatus?.type === "error" && (
+                  <div
+                    className={styles.errorMessage}
+                    role="alert"
+                    aria-live="polite"
+                  >
+                    {submissionStatus.message}
+                  </div>
                 )}
 
-                <form onSubmit={handleSubmit} className={styles.form}>
+                <form
+                  onSubmit={handleSubmit(handleFormSubmit)}
+                  className={styles.form}
+                  noValidate
+                  aria-busy={isSubmitting}
+                >
                   <div className={styles.formRow}>
                     <div>
                       <label htmlFor="name" className={styles.fieldLabel}>
@@ -121,13 +249,19 @@ export default function Contact() {
                       <input
                         type="text"
                         id="name"
-                        name="name"
-                        required
-                        value={formData.name}
-                        onChange={handleChange}
-                        className={styles.input}
+                        autoComplete="name"
+                        maxLength={100}
+                        aria-invalid={Boolean(errors.name)}
+                        aria-describedby={errors.name ? "name-error" : undefined}
+                        className={`${styles.input} ${errors.name ? styles.invalidInput : ""}`}
                         placeholder={contactPage.namePlaceholder}
+                        {...register("name")}
                       />
+                      {errors.name && (
+                        <p id="name-error" className={styles.fieldError}>
+                          {errors.name.message}
+                        </p>
+                      )}
                     </div>
                     <div>
                       <label htmlFor="email" className={styles.fieldLabel}>
@@ -136,14 +270,20 @@ export default function Contact() {
                       <input
                         type="email"
                         id="email"
-                        name="email"
-                        required
-                        value={formData.email}
-                        onChange={handleChange}
-                        className={styles.input}
+                        autoComplete="email"
+                        maxLength={254}
+                        aria-invalid={Boolean(errors.email)}
+                        aria-describedby={errors.email ? "email-error" : undefined}
+                        className={`${styles.input} ${errors.email ? styles.invalidInput : ""}`}
                         placeholder={contactPage.emailPlaceholder}
                         dir="ltr"
+                        {...register("email")}
                       />
+                      {errors.email && (
+                        <p id="email-error" className={styles.fieldError}>
+                          {errors.email.message}
+                        </p>
+                      )}
                     </div>
                   </div>
 
@@ -154,13 +294,20 @@ export default function Contact() {
                     <input
                       type="tel"
                       id="phone"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      className={styles.input}
+                      autoComplete="tel"
+                      maxLength={30}
+                      aria-invalid={Boolean(errors.phone)}
+                      aria-describedby={errors.phone ? "phone-error" : undefined}
+                      className={`${styles.input} ${errors.phone ? styles.invalidInput : ""}`}
                       placeholder={contactPage.phonePlaceholder}
                       dir="ltr"
+                      {...register("phone")}
                     />
+                    {errors.phone && (
+                      <p id="phone-error" className={styles.fieldError}>
+                        {errors.phone.message}
+                      </p>
+                    )}
                   </div>
 
                   <div>
@@ -169,18 +316,28 @@ export default function Contact() {
                     </label>
                     <textarea
                       id="message"
-                      name="message"
-                      required
                       rows={5}
-                      value={formData.message}
-                      onChange={handleChange}
-                      className={`${styles.input} ${styles.textarea}`}
+                      maxLength={5000}
+                      aria-invalid={Boolean(errors.message)}
+                      aria-describedby={errors.message ? "message-error" : undefined}
+                      className={`${styles.input} ${styles.textarea} ${errors.message ? styles.invalidInput : ""}`}
                       placeholder={contactPage.messagePlaceholder}
+                      {...register("message")}
                     />
+                    {errors.message && (
+                      <p id="message-error" className={styles.fieldError}>
+                        {errors.message.message}
+                      </p>
+                    )}
                   </div>
 
-                  <Button type="submit" variant="primary" size="lg">
-                    {ui.sendMessage}
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    size="lg"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? contactPage.sending : ui.sendMessage}
                     <Send className={styles.sendIcon} />
                   </Button>
                 </form>
@@ -189,6 +346,50 @@ export default function Contact() {
           </div>
         </div>
       </section>
+
+      <dialog
+        ref={successDialogRef}
+        className={styles.successDialog}
+        onCancel={(event) => {
+          event.preventDefault();
+          successDialogRef.current?.close();
+        }}
+        onClose={handleSuccessDialogClose}
+        aria-labelledby="contact-success-title"
+        aria-describedby="contact-success-message"
+      >
+        <button
+          type="button"
+          className={styles.successCloseButton}
+          aria-label={contactPage.closeSuccess}
+          onClick={() => successDialogRef.current?.close()}
+        >
+          <X aria-hidden="true" />
+        </button>
+        <svg
+          className={styles.successIcon}
+          viewBox="0 0 64 64"
+          role="img"
+          aria-label={contactPage.successTitle}
+        >
+          <circle
+            className={styles.successCircle}
+            cx="32"
+            cy="32"
+            r="29"
+          />
+          <path
+            className={styles.successCheckmark}
+            d="m18 33 9 9 19-20"
+          />
+        </svg>
+        <h2 id="contact-success-title" className={styles.successTitle}>
+          {contactPage.successTitle}
+        </h2>
+        <p id="contact-success-message" className={styles.successText}>
+          {ui.formSuccess}
+        </p>
+      </dialog>
 
       <section className={styles.mapSection}>
         <div className={styles.container}>
