@@ -1,8 +1,8 @@
-import architectureImage from "../assets/Services/Architecture.png";
-import civilEngineeringImage from "../assets/Services/Civil-Engineering.png";
-import electricalEngineeringImage from "../assets/Services/Electrical-Engineering.png";
-import projectManagementImage from "../assets/Services/project-manegment.jpg";
-import constructionSupervisionImage from "../assets/Services/Supervision-of-implementation.png";
+import architectureImage from "../assets/services/Architecture.png";
+import civilEngineeringImage from "../assets/services/Civil-Engineering.png";
+import electricalEngineeringImage from "../assets/services/Electrical-Engineering.png";
+import projectManagementImage from "../assets/services/project-manegment.jpg";
+import constructionSupervisionImage from "../assets/services/Supervision-of-implementation.png";
 
 export const services = [
   {
