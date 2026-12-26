@@ -2,6 +2,7 @@ import { Target, Eye, Award, Shield, Leaf } from "lucide-react";
 import SectionTitle from "../components/ui/SectionTitle";
 import FadeIn from "../components/animations/FadeIn";
 import { useLanguage } from "../context/useLanguage";
+import projectManagementImage from "../assets/services/project-manegment.jpg";
 import styles from "./About.module.css";
 
 const valueIcons = [Award, Eye, Shield, Target, Leaf];
@@ -15,12 +16,8 @@ export default function About() {
       <section className={styles.hero}>
         <div className={styles.container}>
           <FadeIn>
-            <span className={styles.badge}>
-              {aboutPage.badge}
-            </span>
-            <h1 className={styles.heroTitle}>
-              {aboutPage.title}
-            </h1>
+            <span className={styles.badge}>{aboutPage.badge}</span>
+            <h1 className={styles.heroTitle}>{aboutPage.title}</h1>
             <p className={styles.heroDescription}>{aboutPage.subtitle}</p>
           </FadeIn>
         </div>
@@ -36,15 +33,13 @@ export default function About() {
                 align="start"
               />
               <FadeIn delay={0.1}>
-                <p className={styles.storyText}>
-                  {aboutContent.story}
-                </p>
+                <p className={styles.storyText}>{aboutContent.story}</p>
               </FadeIn>
             </div>
             <FadeIn delay={0.2}>
               <div className={styles.officeImageWrap}>
                 <img
-                  src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=900&q=80"
+                  src= {projectManagementImage}
                   alt={imageAlt.engineeringOffice}
                   className={styles.officeImage}
                 />
@@ -92,9 +87,7 @@ export default function About() {
                       <Icon className={styles.smallValueIcon} />
                     </div>
                     <h3 className={styles.valueCardTitle}>{value.title}</h3>
-                    <p className={styles.valueCardText}>
-                      {value.description}
-                    </p>
+                    <p className={styles.valueCardText}>{value.description}</p>
                   </div>
                 </FadeIn>
               );
@@ -120,10 +113,7 @@ export default function About() {
                   <div className={styles.timelineSpacer} />
                   <div className={styles.timelineDot} />
                   <div className={styles.timelineContent}>
-                    <span
-                      className={styles.timelineYear}
-                      dir="ltr"
-                    >
+                    <span className={styles.timelineYear} dir="ltr">
                       {item.year}
                     </span>
                     <p className={styles.timelineEvent}>{item.event}</p>

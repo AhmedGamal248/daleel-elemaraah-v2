@@ -28,7 +28,7 @@ const englishTeamMemberTranslations = {
   "abdulrahman-al-alfaqiri": {
     name: "Eng. Dr. Abdulrahman Al-Faqiri",
     position: "General Manager & CEO",
-    bio: "Over 15 years of experience in applied civil engineering; holds a PhD in Engineering Management from Old Dominion University, USA.",
+    bio: "Over 5 years of experience in applied civil engineering; holds a PhD in Engineering Management from Old Dominion University, USA.",
   },
   "abdullah-al-zahri": {
     name: "Eng. Abdullah Al-Zahri",
@@ -143,10 +143,10 @@ const english = {
       "Al Qurtubi Al Maliki, Riyadh–Qassim Road, Madinah 42364, Saudi Arabia",
   },
   stats: [
-    { value: "+15", label: "Years of experience" },
-    { value: "+250", label: "Projects completed" },
-    { value: "+120", label: "Clients" },
-    { value: "+50", label: "Engineers and experts" },
+    { value: "+5", label: "Years of experience" },
+    { value: "+1000", label: "Projects completed" },
+    { value: "+500", label: "Clients" },
+    { value: "+20", label: "Engineers and experts" },
   ],
   aboutContent: {
     story:
@@ -271,7 +271,7 @@ const english = {
     subtitle:
       "Meet the team and principles that guide our work at Dalel Al Emarah.",
     storySubtitle: "Company Overview",
-    storyTitle: "Over 15 Years of Engineering Excellence",
+    storyTitle: "Over 5 Years of Engineering Excellence",
     visionTitle: "Our Vision",
     missionTitle: "Our Mission",
     valuesSubtitle: "What Drives Us",
@@ -336,7 +336,7 @@ const english = {
     emailLabel: "Email",
     phoneLabel: "Phone Number",
     messageLabel: "Message",
-    namePlaceholder: "John Smith",
+    namePlaceholder: "Ahmed Gamal",
     emailPlaceholder: "example@email.com",
     phonePlaceholder: "+966 5X XXX XXXX",
     messagePlaceholder: "Tell us about your project...",
