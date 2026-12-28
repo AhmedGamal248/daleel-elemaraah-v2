@@ -1,6 +1,8 @@
 import architectureImage from "../assets/services/Architecture.png";
 import civilEngineeringImage from "../assets/services/Civil-Engineering.png";
 import electricalEngineeringImage from "../assets/services/Electrical-Engineering.png";
+import mechanicalEngineeringImage from "../assets/services/mechanical-engineering.png";
+import safetyEngineeringImage from "../assets/services/safty-engineering.png";
 import projectManagementImage from "../assets/services/project-manegment.jpg";
 import constructionSupervisionImage from "../assets/services/Supervision-of-implementation.png";
 
@@ -55,6 +57,40 @@ export const services = [
     ],
     image: electricalEngineeringImage,
     icon: "Zap",
+  },
+  {
+    id: "mechanical-engineering",
+    title: "الهندسة الميكانيكية",
+    shortDescription:
+      "أنظمة ميكانيكية متكاملة للتكييف والتبريد والتهوية وشبكات المياه والوقاية.",
+    description:
+      "نصمم وننفذ أنظمة ميكانيكية متخصصة تضمن كفاءة المباني وراحة المستخدمين. تشمل خبرتنا أنظمة التكييف والتبريد والتهوية والسباكة والحماية من الحريق ورفع وتنزيل المياه.",
+    features: [
+      "تصميم أنظمة التكييف والتبريد والتهوية",
+      "تصميم شبكات السباكة والمياه",
+      "أنظمة الحماية والإنذار من الحريق",
+      "اختيار المعدات وحساب الأحمال",
+      "التنسيق والتنفيذ ومراقبة الجودة",
+    ],
+    image: mechanicalEngineeringImage,
+    icon: "Wrench",
+  },
+  {
+    id: "safety-engineering",
+    title: "هندسة السلامة (الوقاية والحماية من الحريق)",
+    shortDescription:
+      "أنظمة الوقاية والسلامة والحماية من الحريق لتأمين المباني والأفراد.",
+    description:
+      "نقدم حلول هندسية متخصصة للوقاية والسلامة والحماية من الحريق، تشمل تقييم المخاطر وتصميم أنظمة الإنذار والإطفاء ومسارات الإخلاء وفق اشتراطات الدفاع المدني والكودات المعتمدة.",
+    features: [
+      "تقييم مخاطر الحريق والسلامة",
+      "تصميم أنظمة إنذار الحريق",
+      "تصميم أنظمة الإطفاء والرش الآلي",
+      "إعداد خطط الإخلاء ومسارات الهروب",
+      "مراجعة اشتراطات الدفاع المدني والكودات",
+    ],
+    image: safetyEngineeringImage,
+    icon: "ShieldCheck",
   },
   {
     id: "project-management",

@@ -431,6 +431,40 @@ const english = {
       icon: services[2].icon,
     },
     {
+      id: "mechanical-engineering",
+      title: "Mechanical Engineering",
+      shortDescription:
+        "Integrated mechanical systems for HVAC, refrigeration, ventilation, plumbing, and fire protection.",
+      description:
+        "We design and deliver specialized mechanical systems that improve building efficiency and occupant comfort. Our expertise includes HVAC, refrigeration, ventilation, plumbing, fire protection, and water pumping systems.",
+      features: [
+        "HVAC, refrigeration, and ventilation design",
+        "Plumbing and water network design",
+        "Fire protection and alarm systems",
+        "Equipment selection and load calculations",
+        "Coordination, execution, and quality control",
+      ],
+      image: services[3].image,
+      icon: services[3].icon,
+    },
+    {
+      id: "safety-engineering",
+      title: "Safety Engineering, Fire Prevention and Protection",
+      shortDescription:
+        "Safety, fire prevention, and fire protection systems to safeguard buildings and occupants.",
+      description:
+        "We provide specialized engineering solutions for safety, fire prevention, and fire protection, including risk assessment and the design of alarms, suppression systems, and evacuation routes in compliance with civil defense requirements and approved codes.",
+      features: [
+        "Fire and safety risk assessment",
+        "Fire alarm system design",
+        "Fire suppression and sprinkler system design",
+        "Evacuation plans and escape routes",
+        "Civil defense and code compliance review",
+      ],
+      image: services[4].image,
+      icon: services[4].icon,
+    },
+    {
       id: "project-management",
       title: "Project Management",
       shortDescription:
@@ -444,8 +478,8 @@ const english = {
         "Quality assurance programs",
         "Progress reporting and documentation",
       ],
-      image: services[3].image,
-      icon: services[3].icon,
+      image: services[5].image,
+      icon: services[5].icon,
     },
     {
       id: "construction-supervision",
@@ -461,8 +495,8 @@ const english = {
         "Submittal and RFI reviews",
         "As-built documentation",
       ],
-      image: services[4].image,
-      icon: services[4].icon,
+      image: services[6].image,
+      icon: services[6].icon,
     },
   ],
   projects: englishProjects,

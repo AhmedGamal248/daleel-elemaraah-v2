@@ -7,6 +7,7 @@ import {
   ClipboardList,
   Eye,
   Wrench,
+  ShieldCheck,
 } from "lucide-react";
 import FadeIn from "../animations/FadeIn";
 import { useLanguage } from "../../context/useLanguage";
@@ -18,6 +19,8 @@ const iconMap = {
   Zap,
   ClipboardList,
   Eye,
+  Wrench,
+  ShieldCheck,
 };
 
 export default function ServiceCard({ service, index = 0, detailed = false }) {
