@@ -16,11 +16,18 @@ import { projects, projectCategories, categoryLabels } from "./projects";
 import { teamMembers } from "./team";
 
 const englishProjects = projects.map(
-  ({ titleEn, shortDescriptionEn, descriptionEn, ...project }) => ({
+  ({
+    titleEn,
+    shortDescriptionEn,
+    descriptionEn,
+    locationEn,
+    ...project
+  }) => ({
     ...project,
     title: titleEn,
     shortDescription: shortDescriptionEn,
     description: descriptionEn,
+    location: locationEn,
   }),
 );
 
@@ -62,12 +69,12 @@ const englishTeamMemberTranslations = {
   },
   "mohamed-abdelrazak": {
     name: "Eng. Mohamed Abdelrazak",
-    position: "Architect",
+    position: "Architectural Engineer",
     bio: "",
   },
-  "layla-abdullah": {
+  "ayman-al-hatmi": {
     name: "Eng. Ayman Al-Hatmi",
-    position: "Architect",
+    position: "Architectural Engineer",
     bio: "",
   },
   "ebrahim-alqsas": {
@@ -80,9 +87,19 @@ const englishTeamMemberTranslations = {
     position: "Mechanical Engineer",
     bio: "",
   },
-  "omar-khalil": {
+  "yousef-ahmed": {
+    name: "Eng. Yousef Ahmed",
+    position: "Civil Engineer",
+    bio: "",
+  },
+  "abdelazez-elharby": {
     name: "Eng. Abdulaziz Al-Harbi",
     position: "Civil Technician",
+    bio: "",
+  },
+  "hussen-al-odroosy": {
+    name: "Eng. Hussein Al-Odroosy",
+    position: "Architectural Engineer and Planner",
     bio: "",
   },
 };
@@ -258,7 +275,7 @@ const english = {
       "From architectural design to on-site supervision, we offer a full range of engineering consultancy services.",
     projectsSubtitle: "Our Portfolio",
     projectsTitle: "Featured Projects",
-    projectsDescription: "Explore a selection of our architectural projects.",
+    projectsDescription: "Explore a selection of our architectural and mechanical projects.",
     ctaSubtitle: "Get Started",
     ctaTitle: "Ready to start your next project?",
     ctaDescription:
@@ -452,9 +469,11 @@ const english = {
   projectCategories: [
     { key: "all", label: "All" },
     { key: "architecture", label: "Architecture" },
+    { key: "mechanics", label: "Mechanical" },
   ],
   categoryLabels: {
     architecture: "Architecture",
+    mechanics: "Mechanical",
   },
   teamMembers: englishTeamMembers,
   imageAlt: {

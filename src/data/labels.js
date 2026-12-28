@@ -56,7 +56,7 @@ export const homeContent = {
     "من التصميم المعماري إلى الإشراف الميداني، نوفر طيفاً كاملاً من خدمات الاستشارات الهندسية.",
   projectsSubtitle: "معرض الأعمال",
   projectsTitle: "مشاريع مميزة",
-  projectsDescription: "استعرض مجموعة من أبرز مشاريعنا المعمارية.",
+  projectsDescription: "استعرض مجموعة من أبرز مشاريعنا المعمارية والميكانيكية.",
   ctaSubtitle: "ابدأ الآن",
   ctaTitle: "هل أنت مستعد لبدء مشروعك القادم؟",
   ctaDescription:
@@ -95,10 +95,10 @@ export const servicesPage = {
 export const projectsPage = {
   badge: "معرض الأعمال",
   title: "مشاريعنا",
-  subtitle: "استكشف مجموعة من مشاريعنا المعمارية.",
+  subtitle: "استكشف مجموعة من مشاريعنا المعمارية والميكانيكية.",
   sectionSubtitle: "المعرض",
   sectionTitle: "محفظة المشاريع",
-  sectionDescription: "تعرّف على مشاريعنا المعمارية وصورها.",
+  sectionDescription: "تعرّف على مشاريعنا المعمارية والميكانيكية وصورها.",
 };
 
 export const projectDetailsPage = {

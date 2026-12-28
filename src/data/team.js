@@ -10,6 +10,8 @@ import aymanPhoto from "../assets/team_work/ayman_elhatmy.jpeg";
 import ebrahimPhoto from "../assets/team_work/ebrahim.jpeg";
 import ahmedPhoto from "../assets/team_work/ahmed_sdor_eldeen.jpeg";
 import abdelazezPhoto from "../assets/team_work/abdelazez_elharby.jpeg";
+import yousefPhoto from "../assets/team_work/yousef_ahmed.jpeg";
+import hussenPhoto from "../assets/team_work/hussen.jpeg";
 
 export const teamMembers = [
   {
@@ -69,7 +71,7 @@ export const teamMembers = [
     photo: mohamedPhoto,
   },
   {
-    id: "layla-abdullah",
+    id: "ayman-al-hatmi",
     name: "م. ايمن الحاتمي",
     position: "مهندس معماري",
     photo: aymanPhoto,
@@ -89,10 +91,24 @@ export const teamMembers = [
     photo: ahmedPhoto,
   },
   {
-    id: "omar-khalil",
+    id: "yousef-ahmed",
+    name: "م. يوسف أحمد",
+    position: "مهندس مدني",
+    bio: "",
+    photo: yousefPhoto,
+  },
+  {
+    id: "abdelazez-elharby",
     name: "م. عبدالعزيز الحربي",
     position: "فني مدني",
     bio: "",
     photo: abdelazezPhoto,
+  },
+  {
+    id: "hussen-al-odroosy",
+    name: "م. حسين العيدروس",
+    position: "مهندس عمارة وتخطيط",
+    bio: "",
+    photo: hussenPhoto,
   },
 ];

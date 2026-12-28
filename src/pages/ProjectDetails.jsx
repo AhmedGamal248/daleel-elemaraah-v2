@@ -92,25 +92,27 @@ export default function ProjectDetails() {
                 </FadeIn>
               )}
 
-              <FadeIn delay={0.2}>
-                <h2 className={styles.galleryTitle}>
-                  {projectDetailsPage.gallery}
-                </h2>
-                <div className={styles.gallery}>
-                  {project.gallery.map((image, index) => (
-                    <div
-                      key={image}
-                      className={styles.galleryItem}
-                    >
-                      <img
-                        src={image}
-                        alt={imageAlt.projectImage(project.title, index)}
-                        className={styles.galleryImage}
-                      />
-                    </div>
-                  ))}
-                </div>
-              </FadeIn>
+              {project.gallery.length > 0 && (
+                <FadeIn delay={0.2}>
+                  <h2 className={styles.galleryTitle}>
+                    {projectDetailsPage.gallery}
+                  </h2>
+                  <div className={styles.gallery}>
+                    {project.gallery.map((image, index) => (
+                      <div
+                        key={image}
+                        className={styles.galleryItem}
+                      >
+                        <img
+                          src={image}
+                          alt={imageAlt.projectImage(project.title, index)}
+                          className={styles.galleryImage}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </FadeIn>
+              )}
             </div>
 
             <div>
