@@ -16,13 +16,7 @@ import { projects, projectCategories, categoryLabels } from "./projects";
 import { teamMembers } from "./team";
 
 const englishProjects = projects.map(
-  ({
-    titleEn,
-    shortDescriptionEn,
-    descriptionEn,
-    locationEn,
-    ...project
-  }) => ({
+  ({ titleEn, shortDescriptionEn, descriptionEn, locationEn, ...project }) => ({
     ...project,
     title: titleEn,
     shortDescription: shortDescriptionEn,
@@ -89,7 +83,7 @@ const englishTeamMemberTranslations = {
   },
   "yousef-ahmed": {
     name: "Eng. Yousef Ahmed",
-    position: "Civil Engineer",
+    position: "Design Review Department",
     bio: "",
   },
   "abdelazez-elharby": {
@@ -275,7 +269,8 @@ const english = {
       "From architectural design to on-site supervision, we offer a full range of engineering consultancy services.",
     projectsSubtitle: "Our Portfolio",
     projectsTitle: "Featured Projects",
-    projectsDescription: "Explore a selection of our architectural and mechanical projects.",
+    projectsDescription:
+      "Explore a selection of our architectural, mechanical, and surveying projects.",
     ctaSubtitle: "Get Started",
     ctaTitle: "Ready to start your next project?",
     ctaDescription:
@@ -313,10 +308,12 @@ const english = {
   projectsPage: {
     badge: "Our Portfolio",
     title: "Our Projects",
-    subtitle: "Explore a selection of our architectural projects.",
+    subtitle:
+      "Explore a selection of our architectural, mechanical, and surveying projects.",
     sectionSubtitle: "Portfolio",
     sectionTitle: "Project Portfolio",
-    sectionDescription: "Explore our architectural projects and their images.",
+    sectionDescription:
+      "Explore our architectural, mechanical, and surveying projects and their images.",
   },
   projectDetailsPage: {
     overview: "Project Overview",
@@ -504,10 +501,12 @@ const english = {
     { key: "all", label: "All" },
     { key: "architecture", label: "Architecture" },
     { key: "mechanics", label: "Mechanical" },
+    { key: "surveying", label: "Surveying" },
   ],
   categoryLabels: {
     architecture: "Architecture",
     mechanics: "Mechanical",
+    surveying: "Surveying",
   },
   teamMembers: englishTeamMembers,
   imageAlt: {

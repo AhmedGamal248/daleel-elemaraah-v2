@@ -93,7 +93,7 @@ export const teamMembers = [
   {
     id: "yousef-ahmed",
     name: "م. يوسف أحمد",
-    position: "مهندس مدني",
+    position: "قسم مراجعة التصاميم",
     bio: "",
     photo: yousefPhoto,
   },

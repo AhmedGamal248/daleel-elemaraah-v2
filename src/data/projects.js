@@ -1,7 +1,7 @@
 import fallbackProjectImage from "../assets/hero.png";
 
 const architectureImageModules = import.meta.glob(
-  "../assets/projects/architecture/*/*.jpeg",
+  "../assets/projects/architecture/*/*.{jpeg,jpg,png}",
   {
     eager: true,
     import: "default",
@@ -16,14 +16,30 @@ const mechanicsImageModules = import.meta.glob(
   },
 );
 
+const surveyingImageModules = import.meta.glob(
+  "../assets/projects/Surveying/*/*.jpeg",
+  {
+    eager: true,
+    import: "default",
+  },
+);
+
 function getProjectImages(category, folder) {
   const modules =
     category === "mechanics"
       ? mechanicsImageModules
-      : architectureImageModules;
+      : category === "surveying"
+        ? surveyingImageModules
+        : architectureImageModules;
+  const assetsFolder =
+    category === "mechanics"
+      ? "Mechanics"
+      : category === "surveying"
+        ? "Surveying"
+        : "architecture";
   const images = Object.entries(modules)
     .filter(([path]) =>
-      path.startsWith(`../assets/projects/${category === "mechanics" ? "Mechanics" : "architecture"}/${folder}/`),
+      path.startsWith(`../assets/projects/${assetsFolder}/${folder}/`),
     )
     .sort(([firstPath], [secondPath]) =>
       firstPath.localeCompare(secondPath, undefined, { numeric: true }),
@@ -104,6 +120,55 @@ const projectDefinitions = [
       "A gas station concept showing service buildings, fueling areas, and vehicle routes.",
   },
   {
+    id: "al-munajem-company",
+    category: "architecture",
+    folder: "al-munajem-company",
+    title: "شركة المنجم",
+    titleEn: "Almunajem Company",
+    shortDescription: "تصميم معماري لمشروع شركة المنجم.",
+    shortDescriptionEn: "An architectural design for the Almunajem Company project.",
+    description:
+      "تصورات معمارية لمشروع شركة المنجم، تشمل تصميم المباني والواجهات.",
+    descriptionEn:
+      "Architectural views of the Almunajem Company project, including its buildings and facades.",
+  },
+  {
+    id: "hotel-1",
+    category: "architecture",
+    folder: "hotel-1",
+    title: "مشروع فندقي 1",
+    titleEn: "Hotel Project 1",
+    shortDescription: "تصميم معماري لمشروع فندقي.",
+    shortDescriptionEn: "An architectural design for a hotel project.",
+    description: "تصورات معمارية لمبنى فندقي وواجهاته.",
+    descriptionEn: "Architectural views of a hotel building and its facades.",
+  },
+  {
+    id: "hotel-2",
+    category: "architecture",
+    folder: "hotel_2",
+    title: "مشروع فندقي 2",
+    titleEn: "Hotel Project 2",
+    shortDescription: "تصميم معماري لمشروع فندقي.",
+    shortDescriptionEn: "An architectural design for a hotel project.",
+    description: "تصورات معمارية لمبنى فندقي وواجهاته.",
+    descriptionEn: "Architectural views of a hotel building and its facades.",
+  },
+  {
+    id: "gas-station-2",
+    category: "architecture",
+    folder: "gas-station_2",
+    title: "محطة وقود 2",
+    titleEn: "Gas Station 2",
+    shortDescription: "تصميم معماري لمحطة وقود ومرافقها.",
+    shortDescriptionEn:
+      "An architectural design for a gas station and its facilities.",
+    description:
+      "تصور لمحطة وقود يوضح مباني الخدمات ومناطق التزود بالوقود ومسارات المركبات.",
+    descriptionEn:
+      "A gas station concept showing service buildings, fueling areas, and vehicle routes.",
+  },
+  {
     id: "profitable-assets-investment-company",
     category: "architecture",
     folder: "Profitable-Assets-Investment-Company",
@@ -135,15 +200,16 @@ const projectDefinitions = [
     id: "air-conditioning-network-at-king-fahd-hospital-in-dammam",
     category: "mechanics",
     folder: "air-conditioning-network-at-king-fahd-hospital-in-dammam",
-    title: "شبكة التكييف بمستشفى الملك فهد بالدمام",
-    titleEn: "Air Conditioning Network at King Fahd Hospital in Dammam",
+    title: "أعاده تأهيل قسم العلاج الكيماوي بمستشفي الملك فهد بالدمام",
+    titleEn:
+      "Rehabilitation of the Chemotherapy Department at King Fahad Specialist Hospital in Dammam",
     shortDescription: "شبكة أنظمة تكييف لمستشفى الملك فهد بالدمام.",
     shortDescriptionEn:
       "Air conditioning system network at King Fahd Hospital in Dammam.",
     description:
-      "مشروع شبكات التكييف بمستشفى الملك فهد بالدمام، ويشمل أعمال الأنظمة الميكانيكية الخاصة بالتبريد والتوزيع.",
+      "مشروع أعاده تأهيل قسم العلاج الكيماوي بمستشفي الملك فهد بالدمام، ويشمل أعمال الأنظمة الميكانيكية الخاصة بالتبريد والتوزيع.",
     descriptionEn:
-      "An air conditioning network project at King Fahd Hospital in Dammam, covering mechanical cooling and distribution systems.",
+      "Rehabilitation of the Chemotherapy Department at King Fahad Specialist Hospital in Dammam, covering mechanical cooling and distribution systems.",
     location: "الدمام، المملكة العربية السعودية",
     locationEn: "Dammam, Saudi Arabia",
   },
@@ -162,6 +228,107 @@ const projectDefinitions = [
       "Mechanical systems and engineering services for the COP16 climate conference event in Riyadh.",
     location: "الرياض، المملكة العربية السعودية",
     locationEn: "Riyadh, Saudi Arabia",
+  },
+  {
+    id: "al-ula-art-valley-events-project",
+    category: "surveying",
+    folder: "al-ula-art-valley-events-project",
+    title: "فعاليات وادي الفن بالعلا",
+    titleEn: "AlUla Art Valley Events Project",
+    shortDescription: "أعمال مساحة لمشروع فعاليات وادي الفن بالعلا.",
+    shortDescriptionEn:
+      "Surveying work for the AlUla Art Valley events project.",
+    description: "أعمال مساحة مرتبطة بمشروع فعاليات وادي الفن في العلا.",
+    descriptionEn:
+      "Surveying work associated with the AlUla Art Valley events project.",
+  },
+  {
+    id: "dakar-rally-saudi-arabia",
+    category: "surveying",
+    folder: "dakar-rally-saudi-arabia",
+    title: "رالي داكار السعودية",
+    titleEn: "Dakar Rally Saudi Arabia",
+    shortDescription:
+      "أعمال مساحة لمشروع رالي داكار في المملكة العربية السعودية.",
+    shortDescriptionEn:
+      "Surveying work for the Dakar Rally project in Saudi Arabia.",
+    description:
+      "أعمال مساحة مرتبطة بمشروع رالي داكار في المملكة العربية السعودية.",
+    descriptionEn:
+      "Surveying work associated with the Dakar Rally project in Saudi Arabia.",
+  },
+  {
+    id: "developing-sports-halls-for-250-girls-schools",
+    category: "surveying",
+    folder: "developing-sports-halls-for-250-girls-schools",
+    title: "تطوير الصالات الرياضية لـ250 مدرسة بنات",
+    titleEn: "Sports Halls Development for 250 Girls' Schools",
+    shortDescription: "أعمال مساحة لمشروع تطوير الصالات الرياضية في 250 مدرسة.",
+    shortDescriptionEn:
+      "Surveying work for the sports halls development project at 250 schools.",
+    description:
+      "أعمال مساحة مرتبطة بمشروع تطوير الصالات الرياضية في 250 مدرسة للبنات.",
+    descriptionEn:
+      "Surveying work associated with the development of sports halls at 250 girls' schools.",
+  },
+  {
+    id: "environmental-security-sites-across-all-regions-of-the-kingdom",
+    category: "surveying",
+    folder: "environmental-security-sites-across-all-regions-of-the-kingdom",
+    title: "مواقع الأمن البيئي في جميع مناطق المملكة",
+    titleEn: "Environmental Security Sites Across the Kingdom",
+    shortDescription: "أعمال مساحة لمواقع الأمن البيئي في مناطق المملكة.",
+    shortDescriptionEn:
+      "Surveying work for environmental security sites across the Kingdom.",
+    description:
+      "أعمال مساحة مرتبطة بمواقع الأمن البيئي المنتشرة في جميع مناطق المملكة.",
+    descriptionEn:
+      "Surveying work associated with environmental security sites across all regions of the Kingdom.",
+  },
+  {
+    id: "for-the-ministry-of-hajj-and-umrah",
+    category: "surveying",
+    folder: "for-the-ministry-of-hajj-and-umrah",
+    title: "مشروع وزارة الحج والعمرة",
+    titleEn: "Project for the Ministry of Hajj and Umrah",
+    shortDescription: "أعمال مساحة لمشروع وزارة الحج والعمرة.",
+    shortDescriptionEn:
+      "Surveying work for a project with the Ministry of Hajj and Umrah.",
+    description: "أعمال مساحة مرتبطة بمشروع وزارة الحج والعمرة.",
+    descriptionEn:
+      "Surveying work associated with a project for the Ministry of Hajj and Umrah.",
+  },
+  {
+    id: "preparation-of-execution-documents-for-the-remaining-works-for-52-villas-in-medina",
+    category: "surveying",
+    folder:
+      "preparation-of-execution-documents-for-the-remaining-works-for-(52)-villas-in-medina",
+    title: "وثائق تنفيذ الأعمال المتبقية لـ52 فيلا بالمدينة المنورة",
+    titleEn: "Execution Documents for Remaining Works on 52 Villas in Medina",
+    shortDescription:
+      "إعداد وثائق تنفيذ الأعمال المتبقية لـ52 فيلا في المدينة المنورة.",
+    shortDescriptionEn:
+      "Preparation of execution documents for remaining work on 52 villas in Medina.",
+    description:
+      "مشروع إعداد وثائق تنفيذ الأعمال المتبقية لمجموعة تضم 52 فيلا في المدينة المنورة.",
+    descriptionEn:
+      "Preparation of execution documents for the remaining works on 52 villas in Medina.",
+  },
+  {
+    id: "project-for-surveying-land-and-assets-for-future-water-and-sewage-infrastructure",
+    category: "surveying",
+    folder:
+      "project-for-surveying-land-and-assets-for-future-water-and-sewage-infrastructure",
+    title: "مسح الأراضي والأصول للبنية التحتية المستقبلية للمياه والصرف الصحي",
+    titleEn: "Land and Asset Survey for Future Water and Sewage Infrastructure",
+    shortDescription:
+      "مسح الأراضي والأصول لأعمال البنية التحتية المستقبلية للمياه والصرف الصحي.",
+    shortDescriptionEn:
+      "Land and asset surveying for future water and sewage infrastructure.",
+    description:
+      "مشروع مسح الأراضي والأصول اللازمة لأعمال البنية التحتية المستقبلية للمياه والصرف الصحي.",
+    descriptionEn:
+      "Surveying land and assets for future water and sewage infrastructure works.",
   },
 ];
 
@@ -183,11 +350,13 @@ export const projectCategories = [
   { key: "all", label: "الكل" },
   { key: "architecture", label: "معماري" },
   { key: "mechanics", label: "ميكانيكا" },
+  { key: "surveying", label: "مساحة" },
 ];
 
 export const categoryLabels = {
   architecture: "معماري",
   mechanics: "ميكانيكا",
+  surveying: "مساحة",
 };
 
 export function getProjectById(id) {
