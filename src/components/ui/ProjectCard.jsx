@@ -9,7 +9,7 @@ export default function ProjectCard({ project, index = 0 }) {
   const categoryLabel = categoryLabels[project.category] || project.category;
 
   return (
-    <FadeIn delay={index * 0.1}>
+    <FadeIn delay={index * 0.03}>
       <Link to={`/projects/${project.id}`} className={styles.card}>
         <div className={styles.imageWrap}>
           <img

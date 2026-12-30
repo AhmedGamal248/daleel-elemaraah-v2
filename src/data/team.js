@@ -1,17 +1,17 @@
-import abdulrahmanPhoto from "../assets/team_work/abdulrahman.jpeg";
-import abdullahPhoto from "../assets/team_work/abdullah.jpeg";
-import ahmedElshenawyPhoto from "../assets/team_work/ahmed-el-shenawy.jpeg";
-import abdul3anyPhoto from "../assets/team_work/abdul3any.jpeg";
-import faredPhoto from "../assets/team_work/fared_nofal.jpeg";
-import hossamPhoto from "../assets/team_work/hossam.png";
-import waleedPhoto from "../assets/team_work/waleed.jpeg";
-import mohamedPhoto from "../assets/team_work/mohamed.jpeg";
-import aymanPhoto from "../assets/team_work/ayman_elhatmy.jpeg";
-import ebrahimPhoto from "../assets/team_work/ebrahim.jpeg";
-import ahmedPhoto from "../assets/team_work/ahmed_sdor_eldeen.jpeg";
-import abdelazezPhoto from "../assets/team_work/abdelazez_elharby.jpeg";
-import yousefPhoto from "../assets/team_work/yousef_ahmed.jpeg";
-import hussenPhoto from "../assets/team_work/hussen.jpeg";
+import abdulrahmanPhoto from "../assets/team_work/abdulrahman.webp";
+import abdullahPhoto from "../assets/team_work/abdullah.webp";
+import ahmedElshenawyPhoto from "../assets/team_work/ahmed-el-shenawy.webp";
+import abdul3anyPhoto from "../assets/team_work/abdul3any.webp";
+import faredPhoto from "../assets/team_work/fared_nofal.webp";
+import hossamPhoto from "../assets/team_work/hossam.webp";
+import waleedPhoto from "../assets/team_work/waleed.webp";
+import mohamedPhoto from "../assets/team_work/mohamed.webp";
+import aymanPhoto from "../assets/team_work/ayman_elhatmy.webp";
+import ebrahimPhoto from "../assets/team_work/ebrahim.webp";
+import ahmedPhoto from "../assets/team_work/ahmed_sdor_eldeen.webp";
+import abdelazezPhoto from "../assets/team_work/abdelazez_elharby.webp";
+import yousefPhoto from "../assets/team_work/yousef_ahmed.webp";
+import hussenPhoto from "../assets/team_work/hussen.webp";
 
 export const teamMembers = [
   {

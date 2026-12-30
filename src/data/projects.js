@@ -1,7 +1,7 @@
-import fallbackProjectImage from "../assets/hero.png";
+import fallbackProjectImage from "../assets/hero.webp";
 
 const architectureImageModules = import.meta.glob(
-  "../assets/projects/architecture/*/*.{jpeg,jpg,png}",
+  "../assets/projects/architecture/*/*.webp",
   {
     eager: true,
     import: "default",
@@ -9,7 +9,7 @@ const architectureImageModules = import.meta.glob(
 );
 
 const mechanicsImageModules = import.meta.glob(
-  "../assets/projects/Mechanics/*/*.{jpeg,jpg,png}",
+  "../assets/projects/Mechanics/*/*.webp",
   {
     eager: true,
     import: "default",
@@ -17,7 +17,7 @@ const mechanicsImageModules = import.meta.glob(
 );
 
 const surveyingImageModules = import.meta.glob(
-  "../assets/projects/Surveying/*/*.jpeg",
+  "../assets/projects/Surveying/*/*.webp",
   {
     eager: true,
     import: "default",
@@ -351,12 +351,22 @@ export const projectCategories = [
   { key: "architecture", label: "معماري" },
   { key: "mechanics", label: "ميكانيكا" },
   { key: "surveying", label: "مساحة" },
+  { key: "civil", label: "مدني" },
+  { key: "electrical", label: "كهرباء" },
+  { key: "safety", label: "سلامة" },
+  { key: "project-management", label: "إدارة المشاريع" },
+  { key: "construction-supervision", label: "الإشراف على التنفيذ" },
 ];
 
 export const categoryLabels = {
   architecture: "معماري",
   mechanics: "ميكانيكا",
   surveying: "مساحة",
+  civil: "مدني",
+  electrical: "كهرباء",
+  safety: "سلامة",
+  "project-management": "إدارة المشاريع",
+  "construction-supervision": "الإشراف على التنفيذ",
 };
 
 export function getProjectById(id) {

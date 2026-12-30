@@ -8,6 +8,7 @@ import {
   Eye,
   Wrench,
   ShieldCheck,
+  MapPin,
 } from "lucide-react";
 import FadeIn from "../animations/FadeIn";
 import { useLanguage } from "../../context/useLanguage";
@@ -21,6 +22,7 @@ const iconMap = {
   Eye,
   Wrench,
   ShieldCheck,
+  MapPin,
 };
 
 export default function ServiceCard({ service, index = 0, detailed = false }) {

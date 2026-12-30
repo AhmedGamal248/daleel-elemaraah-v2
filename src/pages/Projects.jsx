@@ -10,10 +10,13 @@ export default function Projects() {
   const { translations } = useLanguage();
   const { projects, projectCategories, projectsPage, ui } = translations;
 
+  const hasProjectsInCategory = projects.some(
+    (project) => project.category === activeCategory,
+  );
   const filteredProjects =
-    activeCategory === "all"
+    activeCategory === "all" || !hasProjectsInCategory
       ? projects
-      : projects.filter((p) => p.category === activeCategory);
+      : projects.filter((project) => project.category === activeCategory);
 
   return (
     <>

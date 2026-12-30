@@ -495,6 +495,23 @@ const english = {
       image: services[6].image,
       icon: services[6].icon,
     },
+    {
+      id: "surveying",
+      title: "Surveying",
+      shortDescription:
+        "Accurate surveying services to support project design, construction, and site monitoring.",
+      description:
+        "We provide land surveys, boundary and elevation setting, and mapping and spatial data to support project planning, design, and construction.",
+      features: [
+        "Topographic land surveys",
+        "Site boundary, axis, and elevation setting",
+        "Setting out project elements on site",
+        "Mapping and spatial data preparation",
+        "Surveying support during construction",
+      ],
+      image: services[7].image,
+      icon: services[7].icon,
+    },
   ],
   projects: englishProjects,
   projectCategories: [
@@ -502,11 +519,21 @@ const english = {
     { key: "architecture", label: "Architecture" },
     { key: "mechanics", label: "Mechanical" },
     { key: "surveying", label: "Surveying" },
+    { key: "civil", label: "Civil" },
+    { key: "electrical", label: "Electrical" },
+    { key: "safety", label: "Safety" },
+    { key: "project-management", label: "Project Management" },
+    { key: "construction-supervision", label: "Construction Supervision" },
   ],
   categoryLabels: {
     architecture: "Architecture",
     mechanics: "Mechanical",
     surveying: "Surveying",
+    civil: "Civil",
+    electrical: "Electrical",
+    safety: "Safety",
+    "project-management": "Project Management",
+    "construction-supervision": "Construction Supervision",
   },
   teamMembers: englishTeamMembers,
   imageAlt: {

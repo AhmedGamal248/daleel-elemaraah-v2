@@ -2,7 +2,7 @@ import { Target, Eye, Award, Shield, Leaf } from "lucide-react";
 import SectionTitle from "../components/ui/SectionTitle";
 import FadeIn from "../components/animations/FadeIn";
 import { useLanguage } from "../context/useLanguage";
-import projectManagementImage from "../assets/services/project-manegment.jpg";
+import projectManagementImage from "../assets/services/project-manegment.WebP";
 import styles from "./About.module.css";
 
 const valueIcons = [Award, Eye, Shield, Target, Leaf];

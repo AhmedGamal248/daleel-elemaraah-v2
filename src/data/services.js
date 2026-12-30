@@ -1,10 +1,11 @@
-import architectureImage from "../assets/services/Architecture.png";
-import civilEngineeringImage from "../assets/services/Civil-Engineering.png";
-import electricalEngineeringImage from "../assets/services/Electrical-Engineering.png";
-import mechanicalEngineeringImage from "../assets/services/mechanical-engineering.png";
-import safetyEngineeringImage from "../assets/services/safty-engineering.png";
-import projectManagementImage from "../assets/services/project-manegment.jpg";
-import constructionSupervisionImage from "../assets/services/Supervision-of-implementation.png";
+import architectureImage from "../assets/services/Architecture.WebP";
+import civilEngineeringImage from "../assets/services/Civil-Engineering.WebP";
+import electricalEngineeringImage from "../assets/services/Electrical-Engineering.WebP";
+import mechanicalEngineeringImage from "../assets/services/mechanical-engineering.WebP";
+import safetyEngineeringImage from "../assets/services/safty-engineering.WebP";
+import projectManagementImage from "../assets/services/project-manegment.WebP";
+import constructionSupervisionImage from "../assets/services/Supervision-of-implementation.WebP";
+import surveyingImage from "../assets/services/Surveying.webp";
 
 export const services = [
   {
@@ -125,5 +126,22 @@ export const services = [
     ],
     image: constructionSupervisionImage,
     icon: "Eye",
+  },
+  {
+    id: "surveying",
+    title: "الهندسة المساحية",
+    shortDescription:
+      "خدمات مساحية دقيقة لدعم تصميم المشاريع وتنفيذها ومتابعة مواقعها.",
+    description:
+      "نقدم أعمال الرفع المساحي وتحديد الحدود والمحاور والمناسيب، وإعداد الخرائط والبيانات المكانية لدعم التخطيط والتصميم والتنفيذ.",
+    features: [
+      "الرفع المساحي الطبوغرافي",
+      "تحديد حدود المواقع والمحاور والمناسيب",
+      "توقيع عناصر المشروع على الطبيعة",
+      "إعداد الخرائط والبيانات المكانية",
+      "متابعة الأعمال المساحية أثناء التنفيذ",
+    ],
+    image: surveyingImage,
+    icon: "MapPin",
   },
 ];

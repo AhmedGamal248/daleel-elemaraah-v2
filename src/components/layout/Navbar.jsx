@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { useLanguage } from "../../context/useLanguage";
-import logo from "../../assets/logo.png";
+import logo from "../../assets/logo.webp";
 import styles from "./Navbar.module.css";
 
 export default function Navbar() {
